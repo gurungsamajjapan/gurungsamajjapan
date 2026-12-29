@@ -96,11 +96,22 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
     renewalEmail.value = "";
     renewalEmail.disabled = true;
     detailFields.forEach(field => { field.disabled = false; });
+    document.getElementById("payment-member").hidden = true;
   };
-  const setRenewalStatus = (message, isError = false) => {
+  const renewalFields = [renewalForm.elements.membershipNumber, renewalForm.elements.email];
+  const setRenewalStatus = (message, isError = false, markFields = false) => {
     renewalStatus.classList.toggle("error", isError);
     renewalStatus.textContent = message ? GS_I18N.t(message) : "";
+    // red border + red icon on the input fields themselves, message right below them
+    renewalFields.forEach(field => {
+      const invalid = isError && markFields;
+      field.toggleAttribute("aria-invalid", invalid);
+      if (invalid) field.setAttribute("aria-invalid", "true");
+      field.closest("label").classList.toggle("field-error", invalid);
+    });
   };
+  // typing again clears the error
+  renewalForm.addEventListener("input", () => { if (renewalStatus.classList.contains("error")) setRenewalStatus(""); });
 
   document.querySelectorAll("[data-mode]").forEach(button => button.addEventListener("click", () => {
     mode = button.dataset.mode;
@@ -137,7 +148,7 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
     try {
       const verified = await GS_API.verifyMember(membershipNumber, email);
       if (!verified) {
-        setRenewalStatus("सदस्यता नम्बर भेटिएन। नम्बर र इमेल जाँच गर्नुहोस्।", true);
+        setRenewalStatus("सदस्यता नम्बर भेटिएन। नम्बर र इमेल जाँच गर्नुहोस्।", true, true);
         return;
       }
       renewalNumber.value = membershipNumber;
@@ -163,7 +174,8 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
     }
   });
 
-  form.addEventListener("click", e => {
+  let issued = { email: "", number: "" };
+  form.addEventListener("click", async e => {
     const t = e.target.closest("[data-nav]"); if (!t) return;
     const dir = t.dataset.nav === "next" ? 1 : -1;
     if (dir < 0 && mode === "renew" && i === 1) {
@@ -172,6 +184,7 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
       renewalNumber.disabled = true;
       renewalEmail.value = "";
       renewalEmail.disabled = true;
+      document.getElementById("payment-member").hidden = true;
       detailFields.forEach(field => { field.disabled = false; });
       renewalForm.hidden = false;
       setRenewalStatus("");
@@ -181,7 +194,33 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
       const bad = [...steps[i].querySelectorAll("input,select")].find(f => !f.checkValidity());
       if (bad) { bad.reportValidity(); return; }
     }
-    if (dir > 0 && i === 1) updateSummary();
+    if (dir > 0 && i === 1) {
+      updateSummary();
+      if (mode === "new" && !GS_CONFIG.membershipApiBase) {
+        // static mode: no backend to issue a unique number yet
+        document.getElementById("payment-member-number").textContent = GS_I18N.t("(भुक्तानी पुष्टि भएपछि प्रदान गरिनेछ)");
+        document.getElementById("payment-member").hidden = false;
+      } else if (mode === "new") {
+        // new members get the next unique 12-digit number (reused if they step back and forth)
+        const email = detailFields.find(f => f.name === "email").value.trim().toLowerCase();
+        if (issued.email !== email) {
+          t.disabled = true;
+          try { issued = { email, number: await GS_API.registerMember(email) }; }
+          catch (err) {
+            t.disabled = false;
+            alert(GS_I18N.t(err.message === "verification_rate_limited"
+              ? "धेरै प्रयास गरियो। केही बेरपछि फेरि प्रयास गर्नुहोस्।"
+              : "सदस्यता नम्बर बनाउन सकिएन। कृपया पछि फेरि प्रयास गर्नुहोस्।"));
+            return;
+          }
+          t.disabled = false;
+        }
+        renewalNumber.value = issued.number;
+        renewalNumber.disabled = false;
+        document.getElementById("payment-member-number").textContent = issued.number;
+        document.getElementById("payment-member").hidden = false;
+      }
+    }
     show(Math.max(0, Math.min(steps.length - 1, i + dir)));
   });
 
@@ -193,11 +232,12 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
       return;
     }
     const data = Object.fromEntries(new FormData(form)); delete data.website; data.mode = mode;
-    status.textContent = "बुझाइँदैछ…";
+    status.classList.remove("success", "error"); status.textContent = "बुझाइँदैछ…";
     try {
       if (GS_CONFIG.features.payments) { await GS_API.createCheckout([{ plan: data.plan }]); return; } // redirects to hosted checkout
       const r = await GS_API.submitForm("membership", data);
-      status.textContent = r.mailto ? "तपाईंको इमेल एप खुल्दैछ…" : "आवेदन प्राप्त भयो! हामी इमेलमार्फत भुक्तानी विवरण पठाउनेछौँ।";
-    } catch (err) { status.textContent = "केही गडबड भयो। कृपया हामीलाई सिधै इमेल गर्नुहोस्।"; }
+      status.classList.add("success");
+      status.textContent = "Application Submitted Successfully..!! Please wait until admin confirms your payment. (It might take 24-48 hours)";
+    } catch (err) { status.classList.add("error"); status.textContent = "केही गडबड भयो। कृपया हामीलाई सिधै इमेल गर्नुहोस्।"; }
   });
 })();

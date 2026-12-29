@@ -47,10 +47,10 @@
     <button type="button" data-mode="renew"><b>सदस्यता नवीकरण</b>पहिल्यै सदस्य हुनुहुन्छ? यहाँ नवीकरण गर्नुहोस्</button>
   </div>
   <form id="renew-verification" hidden>
-    <label>१२-अङ्कको सदस्यता नम्बर<input name="membershipNumber" type="text" inputmode="numeric" pattern="[0-9]{12}" minlength="12" maxlength="12" required autocomplete="off"></label>
-    <label>इमेल<input name="email" type="email" required autocomplete="email"></label>
-    <div class="row"><button class="btn" type="submit">सदस्यता जाँच गर्नुहोस्</button><button class="btn btn-ghost" id="renew-cancel" type="button">पछाडि</button></div>
+    <label>१२-अङ्कको सदस्यता नम्बर<input name="membershipNumber" aria-describedby="renew-status" type="text" inputmode="numeric" pattern="[0-9]{12}" minlength="12" maxlength="12" required autocomplete="off"></label>
+    <label>इमेल<input name="email" aria-describedby="renew-status" type="email" required autocomplete="email"></label>
     <p id="renew-status" class="status" role="status" aria-live="polite"></p>
+    <div class="row"><button class="btn" type="submit">सदस्यता जाँच गर्नुहोस्</button><button class="btn btn-ghost" id="renew-cancel" type="button">पछाडि</button></div>
   </form>
   <form id="member-form" hidden>
     <h3 id="member-title">नयाँ सदस्यता</h3>
@@ -71,6 +71,7 @@
       <div class="row"><button class="btn btn-ghost" type="button" data-nav="back">पछाडि</button><button class="btn" type="button" data-nav="next">अर्को</button></div>
     </fieldset>
     <fieldset class="step" hidden>
+      <p id="payment-member" class="member-no" hidden><strong>Membership Number:</strong> <span id="payment-member-number"></span></p>
       <p><strong>छानिएको योजना:</strong> <span id="summary"></span></p>
       <p class="note">रसिदको फोटो छानेर पूर्वावलोकन गर्नुहोस्। फाइल ब्राउजरमै रहनेछ, सर्भरमा अपलोड वा आवेदनसँग पठाइनेछैन। फोटो पूर्वावलोकन भएपछि मात्र आवेदन बुझाउने बटन खुल्नेछ।</p>
       <button class="btn btn-ghost" id="receipt-select" type="button" aria-controls="receipt-image">रसिदको फोटो छान्नुहोस्</button>

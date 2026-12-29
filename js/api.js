@@ -37,6 +37,23 @@
       return result.verified;
     },
 
+    // Issues the next unique 12-digit membership number (pending until admin confirms payment).
+    async registerMember(email) {
+      if (!cfg.membershipApiBase) throw new Error("verification_not_configured");
+      const base = cfg.membershipApiBase.replace(/\/+$/, "");
+      const res = await fetch(`${base}/api/membership/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        cache: "no-store",
+        body: JSON.stringify({ email })
+      });
+      if (res.status === 429) throw new Error("verification_rate_limited");
+      if (!res.ok) throw new Error("verification_unavailable");
+      const result = await res.json();
+      if (!/^[0-9]{12}$/.test(result?.membershipNumber || "")) throw new Error("verification_unavailable");
+      return result.membershipNumber;
+    },
+
     // Contact / membership forms.
     // Dynamic: POST {apiBase}/<kind>. Else formEndpoint. Else mailto.
     async submitForm(kind, data) {

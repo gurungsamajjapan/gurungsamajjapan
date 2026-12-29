@@ -65,7 +65,8 @@ export default {
     }
 
     const url = new URL(request.url);
-    if (url.pathname !== "/api/membership/verify") {
+    const isRegister = url.pathname === "/api/membership/register";
+    if (url.pathname !== "/api/membership/verify" && !isRegister) {
       return jsonResponse({ error: "not_found" }, 404, origin);
     }
     if (request.method !== "POST") {
@@ -103,6 +104,23 @@ export default {
         return jsonResponse({ error: "invalid_json" }, 400, origin);
       }
 
+      if (isRegister) {
+        const newEmail = typeof payload?.email === "string" ? payload.email.trim().toLowerCase() : "";
+        if (newEmail.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail)) {
+          return jsonResponse({ error: "invalid_input" }, 400, origin);
+        }
+        // Atomic increment: SQLite runs each statement as one unit, so two
+        // simultaneous applicants can never receive the same number.
+        const next = await env.DB.prepare(
+          "UPDATE member_counter SET last = last + 1 WHERE id = 1 RETURNING last"
+        ).first();
+        const number = String(next.last).padStart(12, "0");
+        await env.DB.prepare(
+          "INSERT INTO members (membership_number, email, status) VALUES (?, ?, 'pending')"
+        ).bind(number, newEmail).run();
+        return jsonResponse({ membershipNumber: number }, 200, origin);
+      }
+
       const membershipNumber = typeof payload?.membershipNumber === "string"
         ? payload.membershipNumber.trim()
         : "";
@@ -112,7 +130,7 @@ export default {
       }
 
       const member = await env.DB.prepare(
-        "SELECT 1 AS matched FROM members WHERE membership_number = ? AND email = ? LIMIT 1"
+        "SELECT 1 AS matched FROM members WHERE membership_number = ? AND email = ? AND status = 'active' LIMIT 1"
       ).bind(membershipNumber, email).first();
       return jsonResponse({ verified: Boolean(member) }, 200, origin);
     } catch (error) {

@@ -1,0 +1,236 @@
+{
+ "term": "केन्द्रीय कार्यसमिति २०२४~२०२६",
+ "featured": {
+  "role": "अध्यक्ष",
+  "name": "युवराज गुरुङ",
+  "photo": "assets/team/01.jpg",
+  "message": "प्रिय गुरुङ परिवार, नमस्कार!\n\nपरदेशमा भए पनि हाम्रो मन सधैँ हिमाल, भाषा र संस्कृतिसँग जोडिएको छ। गुरुङ समाज जापान हाम्रो साझा घर हो, जहाँ हामी सुख–दुःख बाँड्छौँ र आफ्नो पहिचानमा गर्व गर्छौँ।\n\nआउनुहोस्, सँगै हिँडौँ, एकअर्कालाई साथ दिऔँ र आउने पुस्तालाई हाम्रो भाषा र परम्परा उपहार दिऔँ।\n\nतपाईंहरूको साथका लागि हृदयदेखि धन्यवाद!\n\nयुवराज गुरुङ\nअध्यक्ष, गुरुङ समाज जापान"
+ },
+ "groups": [
+  {
+   "title": "कार्यकारी समिति",
+   "people": [
+    {
+     "role": "उपाध्यक्ष",
+     "name": "चन्द्र गुरुङ",
+     "photo": "assets/team/02.jpg"
+    },
+    {
+     "role": "उपाध्यक्ष",
+     "name": "आशिष गुरुङ",
+     "photo": "assets/team/03.jpg"
+    },
+    {
+     "role": "उपाध्यक्ष",
+     "name": "प्रकाश गुरुङ",
+     "photo": "assets/team/04.jpg"
+    },
+    {
+     "role": "उपाध्यक्ष",
+     "name": "प्रिती गुरुङ",
+     "photo": "assets/team/05.jpg"
+    },
+    {
+     "role": "महासचिव",
+     "name": "मोती गुरुङ",
+     "photo": "assets/team/06.jpg"
+    },
+    {
+     "role": "सचिव",
+     "name": "पदम गुरुङ",
+     "photo": "assets/team/07.jpg"
+    },
+    {
+     "role": "कोषाध्यक्ष",
+     "name": "राम गुरुङ",
+     "photo": "assets/team/08.jpg"
+    },
+    {
+     "role": "सह-कोषाध्यक्ष",
+     "name": "कुमार गुरुङ",
+     "photo": "assets/team/09.jpg"
+    }
+   ]
+  },
+  {
+   "title": "विभागीय प्रमुखहरू",
+   "people": [
+    {
+     "role": "संगठन प्रमुख",
+     "name": "जगदीश गुरुङ",
+     "photo": "assets/team/10.jpg"
+    },
+    {
+     "role": "महिला प्रमुख",
+     "name": "जमुना गुरुङ",
+     "photo": "assets/team/11.jpg"
+    },
+    {
+     "role": "शिक्षा प्रमुख",
+     "name": "सोमान गुरुङ",
+     "photo": "assets/team/12.jpg"
+    },
+    {
+     "role": "सांस्कृतिक प्रमुख",
+     "name": "कौशल गुरुङ",
+     "photo": "assets/team/13.jpg"
+    },
+    {
+     "role": "खेलकुद प्रमुख",
+     "name": "पल गुरुङ",
+     "photo": "assets/team/14.jpg"
+    }
+   ]
+  },
+  {
+   "title": "समिति सदस्यहरू",
+   "people": [
+    {
+     "role": "सदस्य",
+     "name": "दिनेश गुरुङ",
+     "photo": "assets/team/15.jpg"
+    },
+    {
+     "role": "सदस्य",
+     "name": "यम गुरुङ",
+     "photo": "assets/team/16.jpg"
+    },
+    {
+     "role": "सदस्य",
+     "name": "आशिष गुरुङ",
+     "photo": "assets/team/17.jpg"
+    },
+    {
+     "role": "सदस्य",
+     "name": "दीपक घले",
+     "photo": "assets/team/18.jpg"
+    },
+    {
+     "role": "सदस्य",
+     "name": "सुमन घले",
+     "photo": "assets/team/19.jpg"
+    },
+    {
+     "role": "सदस्य",
+     "name": "बिष्णु माया गुरुङ",
+     "photo": "assets/team/20.jpg"
+    },
+    {
+     "role": "सदस्य",
+     "name": "महादेव गुरुङ",
+     "photo": "assets/team/21.jpg"
+    },
+    {
+     "role": "सदस्य",
+     "name": "आश्मा गुरुङ",
+     "photo": "assets/team/22.jpg"
+    },
+    {
+     "role": "सदस्य",
+     "name": "टुम गुरुङ",
+     "photo": "assets/team/23.jpg"
+    },
+    {
+     "role": "सदस्य",
+     "name": "प्रेम गुरुङ",
+     "photo": "assets/team/24.jpg"
+    },
+    {
+     "role": "सदस्य",
+     "name": "जेबी गुरुङ",
+     "photo": "assets/team/25.jpg"
+    }
+   ]
+  },
+  {
+   "title": "सल्लाहकारहरू",
+   "people": [
+    {
+     "role": "प्रमुख सल्लाहकार",
+     "name": "जीवन गुरुङ",
+     "photo": "assets/team/26.jpg"
+    },
+    {
+     "role": "सल्लाहकार",
+     "name": "चित्र बहादुर गुरुङ",
+     "photo": "assets/team/27.jpg"
+    },
+    {
+     "role": "सल्लाहकार",
+     "name": "खेम प्रसाद गुरुङ",
+     "photo": "assets/team/28.jpg"
+    },
+    {
+     "role": "सल्लाहकार",
+     "name": "टम प्रसाद गुरुङ",
+     "photo": "assets/team/29.jpg"
+    },
+    {
+     "role": "सल्लाहकार",
+     "name": "महेन्द्र कुमार गुरुङ",
+     "photo": "assets/team/30.jpg"
+    },
+    {
+     "role": "सल्लाहकार",
+     "name": "सुमन गुरुङ",
+     "photo": "assets/team/31.jpg"
+    },
+    {
+     "role": "सल्लाहकार",
+     "name": "नविन कुमार गुरुङ",
+     "photo": "assets/team/32.jpg"
+    },
+    {
+     "role": "सल्लाहकार",
+     "name": "मन राज गुरुङ",
+     "photo": "assets/team/33.jpg"
+    },
+    {
+     "role": "सल्लाहकार",
+     "name": "सुरेन्द्र गुरुङ",
+     "photo": "assets/team/34.jpg"
+    },
+    {
+     "role": "सल्लाहकार",
+     "name": "भोज गुरुङ",
+     "photo": "assets/team/35.jpg"
+    },
+    {
+     "role": "सल्लाहकार",
+     "name": "राजु गुरुङ",
+     "photo": "assets/team/36.jpg"
+    },
+    {
+     "role": "सल्लाहकार",
+     "name": "दिपक गुरुङ",
+     "photo": "assets/team/37.jpg"
+    },
+    {
+     "role": "सल्लाहकार",
+     "name": "प्रितम गुरुङ",
+     "photo": "assets/team/38.jpg"
+    }
+   ]
+  },
+  {
+   "title": "संरक्षक परिषद",
+   "people": [
+    {
+     "role": "संरक्षक परिषद सदस्य",
+     "name": "लिल बहादुर गुरुङ",
+     "photo": "assets/team/39.jpg"
+    },
+    {
+     "role": "संरक्षक परिषद सदस्य",
+     "name": "आस बहादुर गुरुङ",
+     "photo": "assets/team/40.jpg"
+    },
+    {
+     "role": "संरक्षक परिषद सदस्य",
+     "name": "गोविन्द गुरुङ",
+     "photo": "assets/team/41.jpg"
+    }
+   ]
+  }
+ ]
+}

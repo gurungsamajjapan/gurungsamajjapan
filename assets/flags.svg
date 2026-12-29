@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="जापान र नेपालका झण्डा">
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#b8892e"/><stop offset=".5" stop-color="#f0cf75"/><stop offset="1" stop-color="#a5772a"/></linearGradient></defs>
+<ellipse cx="52" cy="92" rx="17" ry="4.2" fill="url(#g)"/><ellipse cx="52" cy="88.5" rx="9" ry="3" fill="url(#g)"/>
+<path d="M30 11 58 90M72 11 46 90" stroke="url(#g)" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<circle cx="30" cy="10" r="2.4" fill="url(#g)"/><circle cx="72" cy="10" r="2.4" fill="url(#g)"/>
+<path d="M31.5 14C24 9 14 21 4 16L11 48C20 52 30 42 42 46Z" fill="#fff" stroke="#cdd3da" stroke-width=".8" stroke-linejoin="round"/>
+<circle cx="24" cy="31" r="7.5" fill="#bc002d"/>
+<path d="M70.7 14 96 42H76L81 62H55.5Z" fill="#dc143c" stroke="#003893" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="73.5" cy="31" r="4.4" fill="#fff"/><circle cx="73.5" cy="28.6" r="3.9" fill="#dc143c"/>
+<polygon points="70.0,46.8 70.9,48.5 72.6,47.5 72.5,49.5 74.5,49.4 73.5,51.1 75.2,52.0 73.5,52.9 74.5,54.6 72.5,54.5 72.6,56.5 70.9,55.5 70.0,57.2 69.1,55.5 67.4,56.5 67.5,54.5 65.5,54.6 66.5,52.9 64.8,52.0 66.5,51.1 65.5,49.4 67.5,49.5 67.4,47.5 69.1,48.5" fill="#fff"/>
+</svg>

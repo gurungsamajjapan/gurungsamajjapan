@@ -73,6 +73,7 @@ input,select,textarea{font:inherit;padding:.7rem .8rem;border:1px solid #b3c4de;
 input:focus,select:focus,textarea:focus{outline:3px solid var(--gold);border-color:var(--primary)}
 .hp{position:absolute;left:-999px}
 .status{min-height:1.5em;color:var(--primary);font-weight:600}
+#receipt-preview-image{width:min(100%,360px);max-height:360px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#fff}
 
 /* Footer */
 #site-footer{background:var(--primary-d);color:#dbe8fb;padding:2.5rem 0 1rem;margin-top:0}

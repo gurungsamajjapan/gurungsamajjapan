@@ -16,8 +16,50 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
   const form = document.getElementById("member-form");
   if (!form) return;
   const steps = [...form.querySelectorAll(".step")], dots = [...document.querySelectorAll(".stepper li")];
-  const planSel = form.plan, status = form.querySelector(".status");
+  const planSel = form.plan, status = document.getElementById("member-status");
+  const receiptButton = document.getElementById("receipt-select");
+  const receiptInput = document.getElementById("receipt-image");
+  const receiptPreview = document.getElementById("receipt-preview");
+  const receiptImage = document.getElementById("receipt-preview-image");
+  const receiptFileName = document.getElementById("receipt-file-name");
+  const receiptStatus = document.getElementById("receipt-status");
   let i = 0, plans = [], mode = "new";
+  let receiptUrl = "";
+
+  const clearReceiptPreview = () => {
+    receiptPreview.hidden = true;
+    receiptImage.removeAttribute("src");
+    receiptFileName.textContent = "";
+    if (receiptUrl) URL.revokeObjectURL(receiptUrl);
+    receiptUrl = "";
+  };
+
+  receiptButton.addEventListener("click", () => receiptInput.click());
+  receiptInput.addEventListener("change", () => {
+    const file = receiptInput.files[0];
+    if (!file) return;
+    clearReceiptPreview();
+    if (!file.type.startsWith("image/")) {
+      receiptInput.value = "";
+      receiptStatus.textContent = GS_I18N.t("तस्बिर फाइल मात्र छान्नुहोस्।");
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      receiptInput.value = "";
+      receiptStatus.textContent = GS_I18N.t("फाइल १० MB भन्दा ठूलो हुनु हुँदैन।");
+      return;
+    }
+    receiptUrl = URL.createObjectURL(file);
+    receiptImage.src = receiptUrl;
+    receiptFileName.textContent = file.name;
+    receiptPreview.hidden = false;
+    receiptStatus.textContent = "";
+  });
+  receiptImage.addEventListener("error", () => {
+    clearReceiptPreview();
+    receiptInput.value = "";
+    receiptStatus.textContent = GS_I18N.t("फोटो पूर्वावलोकन गर्न सकिएन। अर्को छवि छान्नुहोस्।");
+  });
 
   const show = n => { i = n; steps.forEach((s, k) => s.hidden = k !== n); dots.forEach((d, k) => d.classList.toggle("on", k <= n)); };
   const updateSummary = () => {

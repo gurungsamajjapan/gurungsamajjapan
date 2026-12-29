@@ -64,10 +64,17 @@
     </fieldset>
     <fieldset class="step" hidden>
       <p><strong>छानिएको योजना:</strong> <span id="summary"></span></p>
-      <p class="note">अनलाइन कार्ड भुक्तानी चाँडै आउँदैछ। अहिलेलाई आवेदन बुझाउनुहोस्, हामी इमेलमार्फत बैंक ट्रान्सफर विवरण पठाउनेछौँ। <em>(गर्नुपर्ने: पुष्टिकरण इमेलमा बैंक विवरण थप्नुहोस्।)</em></p>
+      <p class="note">रसिदको फोटो छानेर पूर्वावलोकन गर्न सकिन्छ। यो फाइल ब्राउजरमै रहन्छ; सर्भरमा अपलोड वा आवेदनसँग पठाइँदैन।</p>
+      <button class="btn btn-ghost" id="receipt-select" type="button" aria-controls="receipt-image">रसिदको फोटो छान्नुहोस्</button>
+      <input id="receipt-image" type="file" accept="image/*" hidden aria-describedby="receipt-status">
+      <div id="receipt-preview" hidden>
+        <img id="receipt-preview-image" alt="रसिदको फोटो पूर्वावलोकन">
+        <p><strong>छानिएको फाइल:</strong> <span id="receipt-file-name"></span></p>
+      </div>
+      <p id="receipt-status" class="status" role="status" aria-live="polite"></p>
       <label class="hp">वेबसाइट<input name="website" tabindex="-1" autocomplete="off"></label>
       <div class="row"><button class="btn btn-ghost" type="button" data-nav="back">पछाडि</button><button class="btn" type="submit">आवेदन बुझाउनुहोस्</button></div>
-      <p class="status" role="status"></p>
+      <p id="member-status" class="status" role="status"></p>
     </fieldset>
   </form>
 </div></section>

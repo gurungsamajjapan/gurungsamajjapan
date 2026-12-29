@@ -97,6 +97,10 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
     renewalEmail.disabled = true;
     detailFields.forEach(field => { field.disabled = false; });
   };
+  const setRenewalStatus = (message, isError = false) => {
+    renewalStatus.classList.toggle("error", isError);
+    renewalStatus.textContent = message ? GS_I18N.t(message) : "";
+  };
 
   document.querySelectorAll("[data-mode]").forEach(button => button.addEventListener("click", () => {
     mode = button.dataset.mode;
@@ -104,7 +108,7 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
     form.hidden = true;
     if (mode === "renew") {
       renewalForm.reset();
-      renewalStatus.textContent = "";
+      setRenewalStatus("");
       renewalForm.hidden = false;
       return;
     }
@@ -118,7 +122,7 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
   renewalCancel.addEventListener("click", () => {
     renewalForm.reset();
     resetRenewal();
-    renewalStatus.textContent = "";
+    setRenewalStatus("");
     renewalForm.hidden = true;
     memberChoice.hidden = false;
   });
@@ -129,11 +133,11 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
     const email = renewalForm.elements.email.value.trim();
     renewalButton.disabled = true;
     renewalCancel.disabled = true;
-    renewalStatus.textContent = GS_I18N.t("जाँच हुँदैछ…");
+    setRenewalStatus("जाँच हुँदैछ…");
     try {
       const verified = await GS_API.verifyMember(membershipNumber, email);
       if (!verified) {
-        renewalStatus.textContent = GS_I18N.t("सदस्यता नम्बर भेटिएन। नम्बर र इमेल जाँच गर्नुहोस्।");
+        setRenewalStatus("सदस्यता नम्बर भेटिएन। नम्बर र इमेल जाँच गर्नुहोस्।", true);
         return;
       }
       renewalNumber.value = membershipNumber;
@@ -141,7 +145,7 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
       renewalEmail.value = email;
       renewalEmail.disabled = false;
       detailFields.forEach(field => { field.disabled = true; });
-      renewalStatus.textContent = "";
+      setRenewalStatus("");
       renewalForm.hidden = true;
       form.hidden = false;
       form.querySelector("#member-title").textContent = "सदस्यता नवीकरण";
@@ -152,7 +156,7 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
         : error.message === "verification_rate_limited"
           ? "धेरै प्रयास गरियो। केही बेरपछि फेरि प्रयास गर्नुहोस्।"
           : "सदस्यता जाँच गर्न सकिएन। कृपया पछि फेरि प्रयास गर्नुहोस्।";
-      renewalStatus.textContent = GS_I18N.t(message);
+      setRenewalStatus(message, true);
     } finally {
       renewalButton.disabled = false;
       renewalCancel.disabled = false;
@@ -170,7 +174,7 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
       renewalEmail.disabled = true;
       detailFields.forEach(field => { field.disabled = false; });
       renewalForm.hidden = false;
-      renewalStatus.textContent = "";
+      setRenewalStatus("");
       return;
     }
     if (dir > 0) {

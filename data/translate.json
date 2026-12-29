@@ -904,6 +904,42 @@
       "ne": "छानिएको योजना",
       "en": "Selected plan"
     },
+    "१२-अङ्कको सदस्यता नम्बर": {
+      "ne": "१२-अङ्कको सदस्यता नम्बर",
+      "en": "12-digit membership number"
+    },
+    "सदस्यता जाँच गर्नुहोस्": {
+      "ne": "सदस्यता जाँच गर्नुहोस्",
+      "en": "Verify membership"
+    },
+    "सदस्यता नवीकरण": {
+      "ne": "सदस्यता नवीकरण",
+      "en": "Membership renewal"
+    },
+    "नयाँ सदस्यता": {
+      "ne": "नयाँ सदस्यता",
+      "en": "New membership"
+    },
+    "सदस्यता नम्बर भेटिएन। नम्बर र इमेल जाँच गर्नुहोस्।": {
+      "ne": "सदस्यता नम्बर भेटिएन। नम्बर र इमेल जाँच गर्नुहोस्।",
+      "en": "Membership number not found. Check the number and email address."
+    },
+    "जाँच हुँदैछ…": {
+      "ne": "जाँच हुँदैछ…",
+      "en": "Checking membership…"
+    },
+    "सदस्यता जाँच उपलब्ध छैन। कृपया व्यवस्थापकलाई सम्पर्क गर्नुहोस्।": {
+      "ne": "सदस्यता जाँच उपलब्ध छैन। कृपया व्यवस्थापकलाई सम्पर्क गर्नुहोस्।",
+      "en": "Membership verification is not configured yet. Please contact the administrator."
+    },
+    "धेरै प्रयास गरियो। केही बेरपछि फेरि प्रयास गर्नुहोस्।": {
+      "ne": "धेरै प्रयास गरियो। केही बेरपछि फेरि प्रयास गर्नुहोस्।",
+      "en": "Too many attempts. Please try again shortly."
+    },
+    "सदस्यता जाँच गर्न सकिएन। कृपया पछि फेरि प्रयास गर्नुहोस्।": {
+      "ne": "सदस्यता जाँच गर्न सकिएन। कृपया पछि फेरि प्रयास गर्नुहोस्।",
+      "en": "Could not verify membership. Please try again later."
+    },
     "रसिदको फोटो छानेर पूर्वावलोकन गर्नुहोस्। फाइल ब्राउजरमै रहनेछ, सर्भरमा अपलोड वा आवेदनसँग पठाइनेछैन। फोटो पूर्वावलोकन भएपछि मात्र आवेदन बुझाउने बटन खुल्नेछ।": {
       "ne": "रसिदको फोटो छानेर पूर्वावलोकन गर्नुहोस्। फाइल ब्राउजरमै रहनेछ, सर्भरमा अपलोड वा आवेदनसँग पठाइनेछैन। फोटो पूर्वावलोकन भएपछि मात्र आवेदन बुझाउने बटन खुल्नेछ।",
       "en": "Choose and preview the receipt image. It stays in your browser and is not uploaded to a server or sent with the application. Submit is enabled only after the image preview loads."

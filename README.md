@@ -27,6 +27,27 @@ Upload the folder to any static host (Netlify, Cloudflare Pages, GitHub Pages, S
 To receive form submissions without a backend, set `formEndpoint` in `js/config.js`
 (e.g. a Formspree URL); otherwise forms open the visitor's email app.
 
+## Member renewal verification
+
+The renewal flow verifies a 12-digit membership number and email against a private
+Cloudflare D1 database through the Worker in `worker/`. No member records belong in this
+repository. Until the Worker is deployed, the database is populated, and its URL is set
+in `js/config.js`, renewal verification will report that it is unavailable.
+
+1. Install Node.js/npm, then authenticate with `npx wrangler login`.
+2. From the repository root, run `npx wrangler d1 create gurungsamaj-members` and copy
+   the returned database ID into `worker/wrangler.toml` in place of `REPLACE_WITH_DATABASE_ID`.
+3. Change to `worker/` and apply the schema with
+   `npx wrangler d1 migrations apply gurungsamaj-members --remote`.
+4. Create `worker/private-data/members.sql` locally with `INSERT INTO members
+   (membership_number, email) VALUES (...);` rows, then import it with
+   `npx wrangler d1 execute gurungsamaj-members --remote --file=private-data/members.sql`.
+   Keep this file private; the directory is git-ignored.
+5. Set a random private rate-limit key with `npx wrangler secret put RATE_LIMIT_SECRET`,
+   then deploy from `worker/` with `npx wrangler deploy`.
+6. Copy the deployed Worker URL into `membershipApiBase` in `js/config.js` and publish
+   the site. The Worker returns only whether the number/email pair matched.
+
 ## Path to dynamic (reservations + payments)
 The site is prepared so pages don't change much:
 1. **Backend**: build an API (Node/Express, Django, or a BaaS like Supabase/Firebase) exposing

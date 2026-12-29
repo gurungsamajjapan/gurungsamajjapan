@@ -112,7 +112,7 @@ html{scroll-behavior:smooth;scroll-padding-top:70px}
 .stepper li{flex:1;text-align:center;font-size:.85rem;padding:.5rem;border-bottom:4px solid var(--line);color:var(--muted)}
 .stepper li.on{border-color:var(--primary);color:var(--primary);font-weight:700}
 .step{display:grid;gap:1rem;border:0;padding:0;margin:0}
-.step[hidden],#member-form[hidden],#member-choice[hidden]{display:none}
+.step[hidden],#member-form[hidden],#member-choice[hidden],#renew-verification[hidden]{display:none}
 .row{display:flex;gap:.6rem;flex-wrap:wrap}
 .btn-ghost{background:transparent;border:2px solid var(--primary);color:var(--primary)!important}
 .note{background:#fff7df;border:1px solid var(--gold);border-radius:10px;padding:.8rem 1rem;font-size:.92rem}

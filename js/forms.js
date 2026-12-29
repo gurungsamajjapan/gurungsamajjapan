@@ -16,6 +16,14 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
   const form = document.getElementById("member-form");
   if (!form) return;
   const steps = [...form.querySelectorAll(".step")], dots = [...document.querySelectorAll(".stepper li")];
+  const memberChoice = document.getElementById("member-choice");
+  const renewalForm = document.getElementById("renew-verification");
+  const renewalStatus = document.getElementById("renew-status");
+  const renewalButton = renewalForm.querySelector('button[type="submit"]');
+  const renewalCancel = document.getElementById("renew-cancel");
+  const renewalNumber = document.getElementById("renew-member-number");
+  const renewalEmail = document.getElementById("renew-member-email");
+  const detailFields = [...steps[0].querySelectorAll("input,select")];
   const planSel = form.plan, status = document.getElementById("member-status");
   const receiptButton = document.getElementById("receipt-select");
   const receiptInput = document.getElementById("receipt-image");
@@ -82,16 +90,89 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
   GS_API.getPlans().then(p => { plans = p; renderPlans(); });
   window.addEventListener("site-languagechange", renderPlans);
 
-  document.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => {
-    mode = b.dataset.mode;
-    document.getElementById("member-choice").hidden = true; form.hidden = false;
-    form.querySelector("#member-title").textContent = mode === "renew" ? "सदस्यता नवीकरण" : "नयाँ सदस्यता";
-    show(mode === "renew" ? 1 : 0);
+  const resetRenewal = () => {
+    renewalNumber.value = "";
+    renewalNumber.disabled = true;
+    renewalEmail.value = "";
+    renewalEmail.disabled = true;
+    detailFields.forEach(field => { field.disabled = false; });
+  };
+
+  document.querySelectorAll("[data-mode]").forEach(button => button.addEventListener("click", () => {
+    mode = button.dataset.mode;
+    memberChoice.hidden = true;
+    form.hidden = true;
+    if (mode === "renew") {
+      renewalForm.reset();
+      renewalStatus.textContent = "";
+      renewalForm.hidden = false;
+      return;
+    }
+    renewalForm.hidden = true;
+    resetRenewal();
+    form.hidden = false;
+    form.querySelector("#member-title").textContent = "नयाँ सदस्यता";
+    show(0);
   }));
+
+  renewalCancel.addEventListener("click", () => {
+    renewalForm.reset();
+    resetRenewal();
+    renewalStatus.textContent = "";
+    renewalForm.hidden = true;
+    memberChoice.hidden = false;
+  });
+
+  renewalForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    const membershipNumber = renewalForm.elements.membershipNumber.value.trim();
+    const email = renewalForm.elements.email.value.trim();
+    renewalButton.disabled = true;
+    renewalCancel.disabled = true;
+    renewalStatus.textContent = GS_I18N.t("जाँच हुँदैछ…");
+    try {
+      const verified = await GS_API.verifyMember(membershipNumber, email);
+      if (!verified) {
+        renewalStatus.textContent = GS_I18N.t("सदस्यता नम्बर भेटिएन। नम्बर र इमेल जाँच गर्नुहोस्।");
+        return;
+      }
+      renewalNumber.value = membershipNumber;
+      renewalNumber.disabled = false;
+      renewalEmail.value = email;
+      renewalEmail.disabled = false;
+      detailFields.forEach(field => { field.disabled = true; });
+      renewalStatus.textContent = "";
+      renewalForm.hidden = true;
+      form.hidden = false;
+      form.querySelector("#member-title").textContent = "सदस्यता नवीकरण";
+      show(1);
+    } catch (error) {
+      const message = error.message === "verification_not_configured"
+        ? "सदस्यता जाँच उपलब्ध छैन। कृपया व्यवस्थापकलाई सम्पर्क गर्नुहोस्।"
+        : error.message === "verification_rate_limited"
+          ? "धेरै प्रयास गरियो। केही बेरपछि फेरि प्रयास गर्नुहोस्।"
+          : "सदस्यता जाँच गर्न सकिएन। कृपया पछि फेरि प्रयास गर्नुहोस्।";
+      renewalStatus.textContent = GS_I18N.t(message);
+    } finally {
+      renewalButton.disabled = false;
+      renewalCancel.disabled = false;
+    }
+  });
 
   form.addEventListener("click", e => {
     const t = e.target.closest("[data-nav]"); if (!t) return;
     const dir = t.dataset.nav === "next" ? 1 : -1;
+    if (dir < 0 && mode === "renew" && i === 1) {
+      form.hidden = true;
+      renewalNumber.value = "";
+      renewalNumber.disabled = true;
+      renewalEmail.value = "";
+      renewalEmail.disabled = true;
+      detailFields.forEach(field => { field.disabled = false; });
+      renewalForm.hidden = false;
+      renewalStatus.textContent = "";
+      return;
+    }
     if (dir > 0) {
       const bad = [...steps[i].querySelectorAll("input,select")].find(f => !f.checkValidity());
       if (bad) { bad.reportValidity(); return; }

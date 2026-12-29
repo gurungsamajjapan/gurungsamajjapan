@@ -19,6 +19,24 @@
     getTeam() { return getJSON(cfg.apiBase ? `${cfg.apiBase}/team` : "data/team.json"); },
     getGallery() { return getJSON(cfg.apiBase ? `${cfg.apiBase}/gallery` : "data/gallery.json"); },
 
+    async verifyMember(membershipNumber, email) {
+      if (!cfg.membershipApiBase) throw new Error("verification_not_configured");
+      const base = cfg.membershipApiBase.replace(/\/+$/, "");
+      const res = await fetch(`${base}/api/membership/verify`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        cache: "no-store",
+        body: JSON.stringify({ membershipNumber, email })
+      });
+      if (res.status === 429) throw new Error("verification_rate_limited");
+      if (!res.ok) throw new Error("verification_unavailable");
+      const result = await res.json();
+      if (!result || typeof result.verified !== "boolean") {
+        throw new Error("verification_unavailable");
+      }
+      return result.verified;
+    },
+
     // Contact / membership forms.
     // Dynamic: POST {apiBase}/<kind>. Else formEndpoint. Else mailto.
     async submitForm(kind, data) {

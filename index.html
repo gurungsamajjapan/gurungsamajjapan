@@ -46,9 +46,17 @@
     <button type="button" data-mode="new"><b>नयाँ सदस्यता</b>गुरुङ समाज जापानमा सामेल हुनुहोस्</button>
     <button type="button" data-mode="renew"><b>सदस्यता नवीकरण</b>पहिल्यै सदस्य हुनुहुन्छ? यहाँ नवीकरण गर्नुहोस्</button>
   </div>
+  <form id="renew-verification" hidden>
+    <label>१२-अङ्कको सदस्यता नम्बर<input name="membershipNumber" type="text" inputmode="numeric" pattern="[0-9]{12}" minlength="12" maxlength="12" required autocomplete="off"></label>
+    <label>इमेल<input name="email" type="email" required autocomplete="email"></label>
+    <div class="row"><button class="btn" type="submit">सदस्यता जाँच गर्नुहोस्</button><button class="btn btn-ghost" id="renew-cancel" type="button">पछाडि</button></div>
+    <p id="renew-status" class="status" role="status" aria-live="polite"></p>
+  </form>
   <form id="member-form" hidden>
     <h3 id="member-title">नयाँ सदस्यता</h3>
     <ol class="stepper"><li class="on">तपाईंको विवरण</li><li>योजना छनोट</li><li>भुक्तानी</li></ol>
+    <input id="renew-member-number" type="hidden" name="membershipNumber" disabled>
+    <input id="renew-member-email" type="hidden" name="email" disabled>
     <fieldset class="step">
       <label>पूरा नाम<input name="name" required autocomplete="name"></label>
       <label>इमेल<input type="email" name="email" required autocomplete="email"></label>

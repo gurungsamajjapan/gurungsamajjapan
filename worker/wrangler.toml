@@ -1,0 +1,15 @@
+name = "gurungsamaj-members-api"
+main = "src/index.js"
+compatibility_date = "2026-12-30"
+
+[vars]
+ALLOWED_ORIGINS = "https://gurungsamajjapan.github.io,http://localhost:8000"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "gurungsamaj-members"
+database_id = "REPLACE_WITH_DATABASE_ID"
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["*/5 * * * *"]

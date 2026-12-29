@@ -15,5 +15,6 @@ window.GS_CONFIG = {
     memberLogin: false     // login link in header
   },
   apiBase: "",             // e.g. "https://api.example.jp/v1" ("" = static mode)
+  membershipApiBase: "",   // Cloudflare Worker URL for private member verification
   formEndpoint: ""         // e.g. Formspree URL; empty = mailto fallback
 };

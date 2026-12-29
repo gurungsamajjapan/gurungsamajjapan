@@ -32,6 +32,7 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
   const receiptImage = document.getElementById("receipt-preview-image");
   const receiptFileName = document.getElementById("receipt-file-name");
   const receiptStatus = document.getElementById("receipt-status");
+  const dialog = document.getElementById("member-dialog");
   let i = 0, plans = [], mode = "new";
   let receiptUrl = "";
 
@@ -115,8 +116,9 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
 
   document.querySelectorAll("[data-mode]").forEach(button => button.addEventListener("click", () => {
     mode = button.dataset.mode;
-    memberChoice.hidden = true;
     form.hidden = true;
+    if (!dialog.open) { dialog.showModal(); document.documentElement.classList.add("modal-open"); }
+    dialog.scrollTop = 0;
     if (mode === "renew") {
       renewalForm.reset();
       setRenewalStatus("");
@@ -135,7 +137,7 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
     resetRenewal();
     setRenewalStatus("");
     renewalForm.hidden = true;
-    memberChoice.hidden = false;
+    closeDialog();
   });
 
   renewalForm.addEventListener("submit", async event => {
@@ -175,6 +177,24 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
   });
 
   let issued = { email: "", number: "" };
+  const dirty = () => !form.hidden && !status.classList.contains("success") &&
+    [...form.querySelectorAll("input:not([type=hidden]):not([type=file]),select")].some(f => f.value && f.name !== "plan");
+  const requestClose = () => {
+    if (dirty() && !confirm(GS_I18N.t("बाहिर निस्कने? भरिएको विवरण हट्नेछ।"))) return;
+    closeDialog();
+  };
+  document.getElementById("member-close").addEventListener("click", requestClose);
+  dialog.addEventListener("cancel", e => { e.preventDefault(); requestClose(); });
+  dialog.addEventListener("click", e => { if (e.target === dialog) requestClose(); });
+  const cleanup = () => {
+    document.documentElement.classList.remove("modal-open");
+    form.reset(); renewalForm.reset(); resetRenewal(); setRenewalStatus("");
+    clearReceiptPreview(); receiptStatus.textContent = ""; status.textContent = ""; status.classList.remove("success", "error");
+    issued = { email: "", number: "" };
+    form.hidden = true; renewalForm.hidden = true; memberChoice.hidden = false;
+  };
+  const closeDialog = () => { dialog.close(); cleanup(); };
+  dialog.addEventListener("close", cleanup);
   form.addEventListener("click", async e => {
     const t = e.target.closest("[data-nav]"); if (!t) return;
     const dir = t.dataset.nav === "next" ? 1 : -1;

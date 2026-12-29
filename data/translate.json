@@ -270,11 +270,11 @@
     },
     "सदस्यता नवीकरण": {
       "ne": "सदस्यता नवीकरण",
-      "en": "Renew Membership"
+      "en": "Membership renewal"
     },
     "नयाँ सदस्यता": {
       "ne": "नयाँ सदस्यता",
-      "en": "New Membership"
+      "en": "New membership"
     },
     "गुरुङ समाज जापानमा सामेल हुनुहोस्": {
       "ne": "गुरुङ समाज जापानमा सामेल हुनुहोस्",
@@ -912,14 +912,6 @@
       "ne": "सदस्यता जाँच गर्नुहोस्",
       "en": "Verify membership"
     },
-    "सदस्यता नवीकरण": {
-      "ne": "सदस्यता नवीकरण",
-      "en": "Membership renewal"
-    },
-    "नयाँ सदस्यता": {
-      "ne": "नयाँ सदस्यता",
-      "en": "New membership"
-    },
     "सदस्यता नम्बर भेटिएन। नम्बर र इमेल जाँच गर्नुहोस्।": {
       "ne": "सदस्यता नम्बर भेटिएन। नम्बर र इमेल जाँच गर्नुहोस्।",
       "en": "Membership number not found. Check the number and email address."
@@ -1003,6 +995,26 @@
     "बन्द गर्नुहोस्": {
       "ne": "बन्द गर्नुहोस्",
       "en": "Close"
+    },
+    "गुरुङ समाज जापान २०२४ मा स्थापना भएको एक गैर-नाफामूलक तथा गैरराजनीतिक सामुदायिक संस्था हो, जसले जापानभर रहेका गुरुङ समुदायलाई एकताबद्ध, सहयोग र सशक्त बनाउन काम गर्छ। हामी हाम्रो समृद्ध सांस्कृतिक सम्पदा, भाषा, परम्परा, रीतिरिवाज र पहिचानको संरक्षण र प्रवर्द्धनमा समर्पित छौँ।": {
+      "ne": "गुरुङ समाज जापान २०२४ मा स्थापना भएको एक गैर-नाफामूलक तथा गैरराजनीतिक सामुदायिक संस्था हो, जसले जापानभर रहेका गुरुङ समुदायलाई एकताबद्ध, सहयोग र सशक्त बनाउन काम गर्छ। हामी हाम्रो समृद्ध सांस्कृतिक सम्पदा, भाषा, परम्परा, रीतिरिवाज र पहिचानको संरक्षण र प्रवर्द्धनमा समर्पित छौँ।",
+      "en": "Gurung Samaj Japan is a nonprofit, nonpolitical community organization established in 2024 to unite, support, and empower Gurung people living across Japan. We are dedicated to preserving and promoting our rich cultural heritage, language, traditions, customs, and identity."
+    },
+    "सांस्कृतिक उत्सव, शैक्षिक पहल, सामाजिक गतिविधि र सामुदायिक सहयोगमार्फत हामी एकता बलियो बनाउन, सहकार्यलाई प्रोत्साहन दिन र सदस्यहरूबीच अर्थपूर्ण सम्बन्ध निर्माण गर्न प्रयासरत छौँ।": {
+      "ne": "सांस्कृतिक उत्सव, शैक्षिक पहल, सामाजिक गतिविधि र सामुदायिक सहयोगमार्फत हामी एकता बलियो बनाउन, सहकार्यलाई प्रोत्साहन दिन र सदस्यहरूबीच अर्थपूर्ण सम्बन्ध निर्माण गर्न प्रयासरत छौँ।",
+      "en": "Through cultural celebrations, educational initiatives, social activities, and community support, we strive to strengthen unity, encourage cooperation, and create meaningful connections among our members."
+    },
+    "सँगै मिलेर, हामी आफ्नो सम्पदाको सम्मान गर्ने र आउने पुस्तालाई प्रेरणा दिने सहानुभूतिपूर्ण, समावेशी र जीवन्त गुरुङ समुदाय निर्माण गर्न प्रतिबद्ध छौँ।": {
+      "ne": "सँगै मिलेर, हामी आफ्नो सम्पदाको सम्मान गर्ने र आउने पुस्तालाई प्रेरणा दिने सहानुभूतिपूर्ण, समावेशी र जीवन्त गुरुङ समुदाय निर्माण गर्न प्रतिबद्ध छौँ।",
+      "en": "Together, we are committed to building a compassionate, inclusive, and vibrant Gurung community that honors its heritage and inspires future generations."
+    },
+    "हाम्रो ध्येय जापानभरका गुरुङ समुदायलाई एकताबद्ध र सशक्त बनाउँदै हाम्रो समृद्ध सांस्कृतिक सम्पदा, भाषा, परम्परा र पहिचानको संरक्षण गर्नु हो। हामी सांस्कृतिक उत्सव, शैक्षिक पहल र सामुदायिक सहयोगमार्फत एकता, आपसी सम्मान र सहकार्यलाई प्रवर्द्धन गर्न प्रतिबद्ध छौँ। सामाजिक कल्याणलाई बढावा दिँदै, युवाहरूको सहभागितालाई प्रोत्साहन गर्दै र नेपालसँगको सम्बन्धलाई सुदृढ बनाउँदै, हामी यस्तो समावेशी र सहयोगी वातावरण निर्माण गर्न प्रयासरत छौँ, जहाँ प्रत्येक सदस्यले आफूलाई सम्मानित महसुस गरून्, परम्पराहरू उत्सवका रूपमा मनाइऊन् र भावी पुस्ताहरू आफ्नो गुरुङ सम्पदा र साझा सांस्कृतिक पहिचानप्रति गौरवान्वित रहून्।": {
+      "ne": "हाम्रो ध्येय जापानभरका गुरुङ समुदायलाई एकताबद्ध र सशक्त बनाउँदै हाम्रो समृद्ध सांस्कृतिक सम्पदा, भाषा, परम्परा र पहिचानको संरक्षण गर्नु हो। हामी सांस्कृतिक उत्सव, शैक्षिक पहल र सामुदायिक सहयोगमार्फत एकता, आपसी सम्मान र सहकार्यलाई प्रवर्द्धन गर्न प्रतिबद्ध छौँ। सामाजिक कल्याणलाई बढावा दिँदै, युवाहरूको सहभागितालाई प्रोत्साहन गर्दै र नेपालसँगको सम्बन्धलाई सुदृढ बनाउँदै, हामी यस्तो समावेशी र सहयोगी वातावरण निर्माण गर्न प्रयासरत छौँ, जहाँ प्रत्येक सदस्यले आफूलाई सम्मानित महसुस गरून्, परम्पराहरू उत्सवका रूपमा मनाइऊन् र भावी पुस्ताहरू आफ्नो गुरुङ सम्पदा र साझा सांस्कृतिक पहिचानप्रति गौरवान्वित रहून्।",
+      "en": "Our mission is to unite and empower the Gurung community across Japan while preserving our rich cultural heritage, language, traditions, and identity. We are committed to fostering unity, mutual respect, and cooperation through cultural celebrations, educational initiatives, and community support. By promoting social welfare, encouraging youth participation, and strengthening connections with Nepal, we strive to create an inclusive and supportive environment where every member feels valued, traditions are celebrated, and future generations remain proud of their Gurung heritage and shared cultural identity."
+    },
+    "हाम्रो ध्येय आपसी सम्मान, सांस्कृतिक गौरव र अपनत्वको भावना बढाउनु तथा दैनिक जीवनमा चुनौती सामना गरिरहेका व्यक्ति र परिवारहरूलाई सहयोग गर्नु हो। हामी हाम्रो मातृभूमि नेपालसँगको अर्थपूर्ण सम्बन्ध कायम राख्न पनि प्रयासरत छौँ।": {
+      "ne": "हाम्रो ध्येय आपसी सम्मान, सांस्कृतिक गौरव र अपनत्वको भावना बढाउनु तथा दैनिक जीवनमा चुनौती सामना गरिरहेका व्यक्ति र परिवारहरूलाई सहयोग गर्नु हो। हामी हाम्रो मातृभूमि नेपालसँगको अर्थपूर्ण सम्बन्ध कायम राख्न पनि प्रयासरत छौँ।",
+      "en": "Our mission is to foster mutual respect, cultural pride, and a strong sense of belonging while supporting individuals and families facing challenges in everyday life. We also aim to maintain meaningful connections with our homeland, Nepal."
     }
   }
 }

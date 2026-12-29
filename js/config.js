@@ -4,7 +4,7 @@ window.GS_CONFIG = {
   shortName: "गुसजा",
   email: "gurungsamajjapan24@gmail.com",
   phone: "+81 70 1454 3878",
-  address: "तपाईंको ठेगाना, प्रिफेक्चर, जापान", // TODO
+  address: "Minami-mizumoto 3-3-10, Katsushika-ku, Tokyo 125-0035, Japan",
   social: { facebook: "https://www.facebook.com/profile.php?id=61558388967029", instagram: "#", youtube: "#" },
   currency: "JPY",
   locale: "ne-NP",

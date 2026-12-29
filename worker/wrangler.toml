@@ -3,7 +3,7 @@ main = "src/index.js"
 compatibility_date = "2026-12-30"
 
 [vars]
-ALLOWED_ORIGINS = "https://gurungsamajjapan.github.io,http://localhost:8000"
+ALLOWED_ORIGINS = "https://gurungsamajjapan.com,https://www.gurungsamajjapan.com,https://gurungsamajjapan.github.io,http://localhost:8000"
 
 [[d1_databases]]
 binding = "DB"

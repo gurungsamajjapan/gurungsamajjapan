@@ -16,6 +16,7 @@ Single scrolling page (`index.html`) with sections: Hero, About, Programs, Membe
 | `css/styles.css` | Styling; colours are CSS variables at the top |
 | `js/config.js` | Contact details, feature flags, currency (JPY), API base URL — **edit the TODOs first** |
 | `js/api.js` | The only place that talks to data/backends |
+| `js/i18n.js`, `data/translate.json` | Nepali/English language switch and translations |
 | `js/components.js` | Shared header/footer |
 | `js/events.js`, `sections.js`, `forms.js` | Events list, team + gallery, membership/contact forms |
 | `data/*.json` | Content: events, plans (fees), team, gallery |

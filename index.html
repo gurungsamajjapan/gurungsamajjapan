@@ -21,13 +21,13 @@
   <h2>हामी को हौँ</h2>
   <div class="two-col">
     <div class="prose"><p>गुरुङ समाज जापान जापानभर रहेका गुरुङ परिवारहरूलाई एकै ठाउँमा ल्याउने सामुदायिक संस्था हो। <em>(गर्नुपर्ने: स्थापना वर्ष, दर्ता विवरण र वास्तविक इतिहास थप्नुहोस्।)</em></p>
-    <h3>हाम्रो उद्देश्य</h3><p>गुरुङ संस्कृति र सम्पदाको संरक्षण र प्रवर्द्धन गर्ने, समुदायभित्रको सम्बन्ध बलियो बनाउने, र जापानी छिमेकी तथा अन्य समुदायसँग मैत्रीपूर्ण सम्बन्ध विकास गर्ने।</p></div>
-    <ul class="facts"><li><b>स्थापना:</b> २०१४</li><li><b>स्थान:</b> जापान</li><li><b>स्वरूप:</b> सामुदायिक संस्था</li></ul>
+    <h3>हाम्रो उद्देश्य</h3><p>गुरुङ संस्कृति र सम्पदाको संरक्षण र प्रवर्द्धन गर्ने, समुदायभित्रको सम्बन्ध बलियो बनाउने, र जापानी छिमेकी तथा अन्य समुदायसँग मैत्रीपूर्ण सम्बन्ध विकास गर्ने।</p><h3>हाम्रा उपलब्धिहरू</h3></div>
+    <ul class="facts"><li><b>स्थापना:</b> २०२४</li><li><b>स्थान:</b> जापान</li><li><b>स्वरूप:</b> सामुदायिक संस्था</li></ul>
   </div>
   <div class="grid" style="margin-top:2rem">
     <div class="card tile"><span class="icon">🤝</span><h3>समुदाय निर्माण</h3><p>सहयोग, मार्गदर्शन र अपनत्वका लागि साथी र परिवारहरूको सञ्जाल।</p></div>
     <div class="card tile"><span class="icon">🏔️</span><h3>सांस्कृतिक संरक्षण</h3><p>भाषा, पहिरन, संगीत र चाडपर्वलाई आउने पुस्ताका लागि जीवित राख्ने।</p></div>
-    <div class="card tile"><span class="icon">🎌</span><h3>अन्तरसांस्कृतिक सम्बन्ध</h3><p>जापानी छिमेकी र स्थानीय कार्यक्रमहरूसँग हाम्रो संस्कृति साझा गर्ने।</p></div>
+    <div class="card tile"><svg class="icon flag-icon" viewBox="0 0 72 64" aria-hidden="true" focusable="false"><path d="M54 60 29 7M18 60 43 7" fill="none" stroke="#755b43" stroke-linecap="round" stroke-width="2.5"/><path d="M29 8H6v15h23z" fill="#fff" stroke="#888" stroke-width=".8"/><circle cx="17.5" cy="15.5" r="4.2" fill="#bc002d"/><path d="M43 8 64 23H49l17 16H43z" fill="#dc143c" stroke="#003893" stroke-linejoin="round" stroke-width="2"/><path d="M47 13a3 3 0 1 0 3.2 4.1A2.5 2.5 0 0 1 47 13" fill="#fff"/><circle cx="47.5" cy="31" r="2" fill="#fff"/></svg><h3>अन्तरसांस्कृतिक सम्बन्ध</h3><p>जापानी छिमेकी र स्थानीय कार्यक्रमहरूसँग हाम्रो संस्कृति साझा गर्ने।</p></div>
   </div>
 </div></section>
 
@@ -108,13 +108,14 @@
   window.addEventListener("DOMContentLoaded", () => {
     const c = window.GS_CONFIG;
     document.getElementById("contact-info").innerHTML =
-      `<li>📍 ${c.address}</li><li>✉️ <a href="mailto:${c.email}">${c.email}</a></li><li>📞 ${c.phone}</li>`;
+      `<li>📍 <span>${c.address}</span></li><li>✉️ <a href="mailto:${c.email}">${c.email}</a></li><li>📞 ${c.phone}</li>`;
   });
 </script>
 </main>
 <footer id="site-footer"></footer>
 <script src="js/config.js"></script>
 <script src="js/api.js"></script>
+<script src="js/i18n.js"></script>
 <script src="js/components.js"></script>
 <script src="js/events.js"></script>
 <script src="js/sections.js"></script>

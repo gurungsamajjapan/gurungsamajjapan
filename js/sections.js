@@ -7,7 +7,11 @@
     return `<div class="person" style="--i:${k}"><div class="avatar">${avatar}</div><strong>${esc(p.name)}</strong><span>${esc(p.role)}</span></div>`;
   };
   // first group (कार्यकारी समिति) gets the scroll-in animation
-  const group = (g, i) => `<h3 class="sub${i === 0 ? " anim-title" : ""}">${esc(g.title)}</h3><div class="people${i === 0 ? " anim" : ""}">${g.people.map((p, k) => person(p, k)).join("")}</div>`;
+  const group = (g, i) => {
+    const title = esc(g.title);
+    const people = `<div class="people${i === 0 ? " anim" : ""}">${g.people.map((p, k) => person(p, k)).join("")}</div>`;
+    return `<details class="team-group"><summary class="sub${i === 0 ? " anim-title" : ""}">${title}</summary>${people}</details>`;
+  };
 
   function revealOnScroll(root) {
     const items = root.querySelectorAll(".anim-title, .anim .person");

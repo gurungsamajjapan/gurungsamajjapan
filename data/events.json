@@ -24,23 +24,5 @@
     "title": "तमु ल्होसार २०२४",
     "date": "2024-06-30",
     "yearOnly": true
-  },
-  {
-    "id": "losar-2023",
-    "title": "तमु ल्होसार २०२३",
-    "date": "2023-06-30",
-    "yearOnly": true
-  },
-  {
-    "id": "losar-2022",
-    "title": "तमु ल्होसार २०२२",
-    "date": "2022-06-30",
-    "yearOnly": true
-  },
-  {
-    "id": "losar-2020",
-    "title": "तमु ल्होसार २०२०",
-    "date": "2020-06-30",
-    "yearOnly": true
   }
 ]

@@ -4,7 +4,7 @@
   const cfg = window.GS_CONFIG;
 
   async function getJSON(url) {
-    const res = await fetch(url);
+    const res = await fetch(url, { cache: "no-cache" });
     if (!res.ok) throw new Error(`Request failed: ${res.status}`);
     return res.json();
   }
@@ -33,7 +33,8 @@
         return { ok: true };
       }
       const body = Object.entries(data).map(([k, v]) => `${k}: ${v}`).join("\n");
-      location.href = `mailto:${cfg.email}?subject=${encodeURIComponent("वेबसाइट: " + kind)}&body=${encodeURIComponent(body)}`;
+      const subject = `${window.GS_I18N.t("वेबसाइट")}: ${window.GS_I18N.t(kind === "membership" ? "सदस्यता" : "सम्पर्क")}`;
+      location.href = `mailto:${cfg.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       return { ok: true, mailto: true };
     },
 

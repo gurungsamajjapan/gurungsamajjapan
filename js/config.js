@@ -2,8 +2,8 @@
 window.GS_CONFIG = {
   siteName: "गुरुङ समाज जापान",
   shortName: "गुसजा",
-  email: "gurungsamajjapan@gmail.com",
-  phone: "+81 00 0000 0000",              // TODO
+  email: "gurungsamajjapan24@gmail.com",
+  phone: "+81 70 1454 3878",
   address: "तपाईंको ठेगाना, प्रिफेक्चर, जापान", // TODO
   social: { facebook: "https://www.facebook.com/profile.php?id=61558388967029", instagram: "#", youtube: "#" },
   currency: "JPY",

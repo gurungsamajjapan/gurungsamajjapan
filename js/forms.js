@@ -1,5 +1,5 @@
 // Contact form + multi-step membership flow (details -> plan -> payment).
-const money = new Intl.NumberFormat(GS_CONFIG.locale, { style: "currency", currency: GS_CONFIG.currency, maximumFractionDigits: 0 });
+const formatMoney = amount => new Intl.NumberFormat(GS_I18N.locale, { style: "currency", currency: GS_CONFIG.currency, maximumFractionDigits: 0 }).format(amount);
 
 document.querySelectorAll("form[data-kind='contact']").forEach(form => {
   form.addEventListener("submit", async e => {
@@ -20,8 +20,19 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
   let i = 0, plans = [], mode = "new";
 
   const show = n => { i = n; steps.forEach((s, k) => s.hidden = k !== n); dots.forEach((d, k) => d.classList.toggle("on", k <= n)); };
+  const updateSummary = () => {
+    const p = plans.find(x => x.id === planSel.value);
+    document.getElementById("summary").textContent = p ? `${GS_I18N.t(p.name)} – ${formatMoney(p.price)}` : "";
+  };
+  const renderPlans = () => {
+    const selected = planSel.value;
+    planSel.innerHTML = plans.map(x => `<option value="${x.id}">${GS_I18N.t(x.name)} – ${formatMoney(x.price)}</option>`).join("");
+    if (plans.some(x => x.id === selected)) planSel.value = selected;
+    updateSummary();
+  };
 
-  GS_API.getPlans().then(p => { plans = p; planSel.innerHTML = p.map(x => `<option value="${x.id}">${x.name} – ${money.format(x.price)}</option>`).join(""); });
+  GS_API.getPlans().then(p => { plans = p; renderPlans(); });
+  window.addEventListener("site-languagechange", renderPlans);
 
   document.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => {
     mode = b.dataset.mode;
@@ -37,10 +48,7 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
       const bad = [...steps[i].querySelectorAll("input,select")].find(f => !f.checkValidity());
       if (bad) { bad.reportValidity(); return; }
     }
-    if (dir > 0 && i === 1) {
-      const p = plans.find(x => x.id === planSel.value);
-      document.getElementById("summary").textContent = p ? `${p.name} – ${money.format(p.price)}` : "";
-    }
+    if (dir > 0 && i === 1) updateSummary();
     show(Math.max(0, Math.min(steps.length - 1, i + dir)));
   });
 

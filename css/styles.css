@@ -98,7 +98,7 @@ html{scroll-behavior:smooth;scroll-padding-top:70px}
 .eyebrow{color:var(--primary);font-weight:700;font-size:.85rem;margin:0 0 .4rem}
 .center{text-align:center}.center .prose{margin-inline:auto}
 .tile .icon{font-size:1.8rem;display:block;margin-bottom:.4rem}
-.tile .flag-icon{width:3.2rem;height:2.8rem}
+.tile .flag-icon{width:3.2rem;height:auto;border-radius:8px;margin-bottom:.4rem}
 .card ul{margin:.5rem 0 0;padding-left:1.2rem}
 .facts{display:grid;gap:.5rem;margin:0 0 0 -1rem;padding:0 0 0 2rem;list-style:none;border-left:1px solid var(--line)}
 .two-col{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start}

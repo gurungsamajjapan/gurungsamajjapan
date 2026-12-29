@@ -904,9 +904,9 @@
       "ne": "छानिएको योजना",
       "en": "Selected plan"
     },
-    "रसिदको फोटो छानेर पूर्वावलोकन गर्न सकिन्छ। यो फाइल ब्राउजरमै रहन्छ; सर्भरमा अपलोड वा आवेदनसँग पठाइँदैन।": {
-      "ne": "रसिदको फोटो छानेर पूर्वावलोकन गर्न सकिन्छ। यो फाइल ब्राउजरमै रहन्छ; सर्भरमा अपलोड वा आवेदनसँग पठाइँदैन।",
-      "en": "You can choose and preview the receipt image. It stays in your browser and is not uploaded to a server or sent with the application."
+    "रसिदको फोटो छानेर पूर्वावलोकन गर्नुहोस्। फाइल ब्राउजरमै रहनेछ, सर्भरमा अपलोड वा आवेदनसँग पठाइनेछैन। फोटो पूर्वावलोकन भएपछि मात्र आवेदन बुझाउने बटन खुल्नेछ।": {
+      "ne": "रसिदको फोटो छानेर पूर्वावलोकन गर्नुहोस्। फाइल ब्राउजरमै रहनेछ, सर्भरमा अपलोड वा आवेदनसँग पठाइनेछैन। फोटो पूर्वावलोकन भएपछि मात्र आवेदन बुझाउने बटन खुल्नेछ।",
+      "en": "Choose and preview the receipt image. It stays in your browser and is not uploaded to a server or sent with the application. Submit is enabled only after the image preview loads."
     },
     "रसिदको फोटो छान्नुहोस्": {
       "ne": "रसिदको फोटो छान्नुहोस्",
@@ -931,6 +931,14 @@
     "फोटो पूर्वावलोकन गर्न सकिएन। अर्को छवि छान्नुहोस्।": {
       "ne": "फोटो पूर्वावलोकन गर्न सकिएन। अर्को छवि छान्नुहोस्।",
       "en": "Could not preview the image. Please choose another one."
+    },
+    "फोटो पूर्वावलोकन हुँदैछ…": {
+      "ne": "फोटो पूर्वावलोकन हुँदैछ…",
+      "en": "Loading image preview…"
+    },
+    "आवेदन बुझाउनुअघि रसिदको फोटो छान्नुहोस्।": {
+      "ne": "आवेदन बुझाउनुअघि रसिदको फोटो छान्नुहोस्।",
+      "en": "Choose a receipt image before submitting your application."
     },
     "सामान्य – ३ वर्ष": {
       "ne": "सामान्य – ३ वर्ष",

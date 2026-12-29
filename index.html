@@ -64,7 +64,7 @@
     </fieldset>
     <fieldset class="step" hidden>
       <p><strong>छानिएको योजना:</strong> <span id="summary"></span></p>
-      <p class="note">रसिदको फोटो छानेर पूर्वावलोकन गर्न सकिन्छ। यो फाइल ब्राउजरमै रहन्छ; सर्भरमा अपलोड वा आवेदनसँग पठाइँदैन।</p>
+      <p class="note">रसिदको फोटो छानेर पूर्वावलोकन गर्नुहोस्। फाइल ब्राउजरमै रहनेछ, सर्भरमा अपलोड वा आवेदनसँग पठाइनेछैन। फोटो पूर्वावलोकन भएपछि मात्र आवेदन बुझाउने बटन खुल्नेछ।</p>
       <button class="btn btn-ghost" id="receipt-select" type="button" aria-controls="receipt-image">रसिदको फोटो छान्नुहोस्</button>
       <input id="receipt-image" type="file" accept="image/*" hidden aria-describedby="receipt-status">
       <div id="receipt-preview" hidden>
@@ -73,7 +73,7 @@
       </div>
       <p id="receipt-status" class="status" role="status" aria-live="polite"></p>
       <label class="hp">वेबसाइट<input name="website" tabindex="-1" autocomplete="off"></label>
-      <div class="row"><button class="btn btn-ghost" type="button" data-nav="back">पछाडि</button><button class="btn" type="submit">आवेदन बुझाउनुहोस्</button></div>
+      <div class="row"><button class="btn btn-ghost" type="button" data-nav="back">पछाडि</button><button class="btn" type="submit" disabled>आवेदन बुझाउनुहोस्</button></div>
       <p id="member-status" class="status" role="status"></p>
     </fieldset>
   </form>

@@ -19,6 +19,7 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
   const planSel = form.plan, status = document.getElementById("member-status");
   const receiptButton = document.getElementById("receipt-select");
   const receiptInput = document.getElementById("receipt-image");
+  const submitButton = form.querySelector('button[type="submit"]');
   const receiptPreview = document.getElementById("receipt-preview");
   const receiptImage = document.getElementById("receipt-preview-image");
   const receiptFileName = document.getElementById("receipt-file-name");
@@ -27,6 +28,7 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
   let receiptUrl = "";
 
   const clearReceiptPreview = () => {
+    submitButton.disabled = true;
     receiptPreview.hidden = true;
     receiptImage.removeAttribute("src");
     receiptFileName.textContent = "";
@@ -53,6 +55,10 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
     receiptImage.src = receiptUrl;
     receiptFileName.textContent = file.name;
     receiptPreview.hidden = false;
+    receiptStatus.textContent = GS_I18N.t("फोटो पूर्वावलोकन हुँदैछ…");
+  });
+  receiptImage.addEventListener("load", () => {
+    submitButton.disabled = false;
     receiptStatus.textContent = "";
   });
   receiptImage.addEventListener("error", () => {
@@ -97,6 +103,10 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
   form.addEventListener("submit", async e => {
     e.preventDefault();
     if (form.website.value) return;
+    if (!receiptInput.files.length || submitButton.disabled) {
+      receiptStatus.textContent = GS_I18N.t("आवेदन बुझाउनुअघि रसिदको फोटो छान्नुहोस्।");
+      return;
+    }
     const data = Object.fromEntries(new FormData(form)); delete data.website; data.mode = mode;
     status.textContent = "बुझाइँदैछ…";
     try {

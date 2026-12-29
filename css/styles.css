@@ -434,3 +434,5 @@ html.modal-open{overflow:hidden}
 @media(max-width:600px){#member-dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}}
 
 .soon{color:var(--muted);font-style:italic}
+
+#about h2.about-h,#about h3.about-h{font-size:1.9rem;line-height:1.3;font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px;text-decoration-color:var(--primary)}

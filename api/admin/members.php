@@ -32,17 +32,16 @@ try {
         "SELECT a.id AS application_id, a.membership_number, a.mode, a.name, a.email, a.plan, a.created_at
          FROM applications a
          JOIN members m ON m.membership_number = a.membership_number
-        WHERE EXISTS (
+        WHERE a.review_status = 'pending'
+          AND EXISTS (
             SELECT 1
             FROM users u JOIN roles r ON r.id = u.role_id
             WHERE u.membership_number = m.membership_number
-              AND u.status = 'active' AND r.name = 'member'
+              AND r.name = 'member'
           )
           AND (
              (a.mode = 'new' AND m.status = 'pending')
-             OR
-             (a.mode = 'renew' AND m.status = 'active'
-              AND (m.renewed_at IS NULL OR a.created_at > m.renewed_at))
+             OR (a.mode = 'renew' AND m.status = 'active')
            )
          ORDER BY a.created_at DESC, a.id DESC"
     )->fetchAll(PDO::FETCH_ASSOC);

@@ -1,6 +1,8 @@
 # Membership database on Hostinger (MySQL)
 
-1. phpMyAdmin -> database `u251853382_Membership` -> **SQL** tab -> paste `db/schema.sql` -> Go.
+1. In phpMyAdmin, select database `u251853382_Membership` -> **SQL** tab.
+   For an existing database, run `db/004_application_reviews.sql` once before deploying the admin approval buttons; it also disables existing new applicants until approval. Do not rerun `schema.sql`.
+   For a new database, run the schema/setup scripts instead. New applicants stay unable to log in until an admin accepts their application.
 2. In hPanel **File Manager**, go to the folder *above* `public_html`
    (`/home/<user>/domains/gurungsamajjapan.com/`) and create `membership-config.php`:
 
@@ -13,5 +15,4 @@
        ];
 
    This file holds the password. It lives outside the web folder and is never committed to git.
-3. Approve a member after payment:  `UPDATE members SET status='active' WHERE membership_number='100000000001';`
-4. Test member (remove before real use):  `INSERT INTO members (membership_number,email,status) VALUES ('222222222222','222@gmail.com','active');`
+3. Keep the database password only in `membership-config.php`; never commit it.

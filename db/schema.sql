@@ -28,6 +28,10 @@ CREATE TABLE IF NOT EXISTS applications (
   address VARCHAR(300) NOT NULL DEFAULT '',
   plan VARCHAR(60) NOT NULL DEFAULT '',
   receipt_file VARCHAR(80) NOT NULL,
+  review_status ENUM('pending','accepted','declined') NOT NULL DEFAULT 'pending',
+  reviewed_at DATETIME NULL,
+  reviewed_by BIGINT UNSIGNED NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  INDEX applications_number_idx (membership_number)
+  INDEX applications_number_idx (membership_number),
+  INDEX applications_review_status_idx (review_status, created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -95,6 +95,12 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--gold);border-col
 .receipt-thumbnail{display:block;width:96px;height:72px;object-fit:contain;background:#fff;border:1px solid var(--line);
   border-radius:8px;cursor:zoom-in}
 .receipt-thumbnail:hover{border-color:var(--primary)}
+.application-actions{display:flex;gap:.45rem;min-width:190px;flex-wrap:wrap}
+.application-actions button{padding:.45rem .7rem;border:0;border-radius:8px;color:#fff;font:600 .85rem var(--font);cursor:pointer}
+.application-actions button:disabled{opacity:.55;cursor:wait}
+.application-accept{background:#18794e}
+.application-decline{background:#b42318}
+.application-actions button:hover{filter:brightness(1.08)}
 @media (max-width:600px){
   .management-heading{align-items:stretch;flex-direction:column}
   .management-heading .btn{text-align:center}

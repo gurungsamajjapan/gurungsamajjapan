@@ -128,6 +128,50 @@
       "ne": "रसिद उपलब्ध छैन",
       "en": "Receipt unavailable"
     },
+    "कार्य": {
+      "ne": "कार्य",
+      "en": "Actions"
+    },
+    "स्वीकृत गर्नुहोस्": {
+      "ne": "स्वीकृत गर्नुहोस्",
+      "en": "Accept"
+    },
+    "अस्वीकार गर्नुहोस्": {
+      "ne": "अस्वीकार गर्नुहोस्",
+      "en": "Decline"
+    },
+    "यो आवेदन स्वीकृत गर्ने हो?": {
+      "ne": "यो आवेदन स्वीकृत गर्ने हो?",
+      "en": "Accept this application?"
+    },
+    "यो आवेदन अस्वीकार गर्ने हो?": {
+      "ne": "यो आवेदन अस्वीकार गर्ने हो?",
+      "en": "Decline this application? It will be kept in the application history."
+    },
+    "आवेदन स्वीकृत भयो।": {
+      "ne": "आवेदन स्वीकृत भयो।",
+      "en": "Application accepted."
+    },
+    "आवेदन अस्वीकार भयो।": {
+      "ne": "आवेदन अस्वीकार भयो।",
+      "en": "Application declined. The applicant can submit again using the same account."
+    },
+    "आवेदन अद्यावधिक गर्न सकिएन। कृपया फेरि प्रयास गर्नुहोस्।": {
+      "ne": "आवेदन अद्यावधिक गर्न सकिएन। कृपया फेरि प्रयास गर्नुहोस्।",
+      "en": "Could not update the application. Please try again."
+    },
+    "आवेदन पहिले नै समीक्षा भएको वा सदस्यता अवस्था परिवर्तन भएको छ।": {
+      "ne": "आवेदन पहिले नै समीक्षा भएको वा सदस्यता अवस्था परिवर्तन भएको छ।",
+      "en": "This application was already reviewed or its membership state changed."
+    },
+    "यो आवेदनको योजना मान्य छैन। प्रशासकलाई सम्पर्क गर्नुहोस्।": {
+      "ne": "यो आवेदनको योजना मान्य छैन। प्रशासकलाई सम्पर्क गर्नुहोस्।",
+      "en": "This application has an invalid plan. Contact an administrator."
+    },
+    "यो इमेलमा खाता छ। अस्वीकृत आवेदन पुनः बुझाउन सोही इमेल र पासवर्ड प्रयोग गर्नुहोस्।": {
+      "ne": "यो इमेलमा खाता छ। अस्वीकृत आवेदन पुनः बुझाउन सोही इमेल र पासवर्ड प्रयोग गर्नुहोस्।",
+      "en": "This email already has an account. For a declined application, resubmit using the same email and password."
+    },
     "सक्रिय सदस्य भेटिएनन्।": {
       "ne": "सक्रिय सदस्य भेटिएनन्।",
       "en": "No active members found."

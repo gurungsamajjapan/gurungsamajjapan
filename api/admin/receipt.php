@@ -16,17 +16,16 @@ try {
          FROM applications a
          JOIN members m ON m.membership_number = a.membership_number
          WHERE a.id = ?
+           AND a.review_status = 'pending'
            AND EXISTS (
              SELECT 1
              FROM users u JOIN roles r ON r.id = u.role_id
              WHERE u.membership_number = m.membership_number
-               AND u.status = 'active' AND r.name = 'member'
+               AND r.name = 'member'
            )
            AND (
              (a.mode = 'new' AND m.status = 'pending')
-             OR
-             (a.mode = 'renew' AND m.status = 'active'
-              AND (m.renewed_at IS NULL OR a.created_at > m.renewed_at))
+             OR (a.mode = 'renew' AND m.status = 'active')
            )
          LIMIT 1"
     );

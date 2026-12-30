@@ -43,6 +43,56 @@
     }));
   }
 
+  async function reviewApplication(applicationId, decision, trigger) {
+    const confirmation = decision === "accept" ? "यो आवेदन स्वीकृत गर्ने हो?" : "यो आवेदन अस्वीकार गर्ने हो?";
+    if (!window.confirm(t(confirmation))) return;
+    const buttons = [...trigger.closest("tr").querySelectorAll("button")];
+    buttons.forEach(button => { button.disabled = true; });
+    let failureMessage = t("आवेदन अद्यावधिक गर्न सकिएन। कृपया फेरि प्रयास गर्नुहोस्।");
+
+    try {
+      const response = await fetch("/api/admin/review-application.php", {
+        method: "POST",
+        credentials: "same-origin",
+        cache: "no-store",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ applicationId, decision })
+      });
+      if (response.status === 401) {
+        location.replace("login.html");
+        return;
+      }
+      if (response.status === 403) {
+        location.replace("account.html");
+        return;
+      }
+      if (response.status === 409) {
+        failureMessage = t("आवेदन पहिले नै समीक्षा भएको वा सदस्यता अवस्था परिवर्तन भएको छ।");
+        throw new Error("review_conflict");
+      }
+      if (response.status === 422) {
+        failureMessage = t("यो आवेदनको योजना मान्य छैन। प्रशासकलाई सम्पर्क गर्नुहोस्।");
+        throw new Error("invalid_plan");
+      }
+      if (!response.ok) throw new Error(`Application review failed: ${response.status}`);
+      const result = await response.json();
+      if (!result.ok) throw new Error("Application review response was invalid.");
+
+      if (await loadLists()) {
+        status.classList.remove("error");
+        status.hidden = false;
+        status.textContent = t(decision === "accept" ? "आवेदन स्वीकृत भयो।" : "आवेदन अस्वीकृत भयो।");
+      }
+    } catch (error) {
+      console.error("Could not review membership application.", error);
+      status.classList.add("error");
+      status.hidden = false;
+      status.textContent = failureMessage;
+    } finally {
+      buttons.forEach(button => { button.disabled = false; });
+    }
+  }
+
   function renderLists(data) {
     if (!Array.isArray(data.members) || !Array.isArray(data.pending)) {
       throw new Error("Member list response has an invalid format.");
@@ -72,14 +122,30 @@
         link.setAttribute("aria-label", t("भुक्तानी रसिद हेर्नुहोस्"));
         const image = document.createElement("img");
         image.className = "receipt-thumbnail";
-        image.src = link.href;
         image.alt = t("भुक्तानी रसिद");
         image.loading = "lazy";
         image.addEventListener("error", () => {
           cell.textContent = t("रसिद उपलब्ध छैन");
         }, { once: true });
         link.append(image);
+        image.src = link.href;
         cell.append(link);
+      }],
+      ["application_id", null, (cell, item) => {
+        const actions = document.createElement("div");
+        actions.className = "application-actions";
+        for (const [decision, label, className] of [
+          ["accept", "स्वीकृत गर्नुहोस्", "application-accept"],
+          ["decline", "अस्वीकार गर्नुहोस्", "application-decline"]
+        ]) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = className;
+          button.textContent = t(label);
+          button.addEventListener("click", () => reviewApplication(item.application_id, decision, button));
+          actions.append(button);
+        }
+        cell.append(actions);
       }]
     ], "स्वीकृतिका लागि आवेदन छैनन्।");
   }
@@ -131,10 +197,12 @@
       renderLists(await response.json());
       status.hidden = true;
       content.hidden = false;
+      return true;
     } catch (error) {
       console.error("Could not load member management data.", error);
       status.classList.add("error");
       status.textContent = t("सदस्य विवरण लोड गर्न सकिएन। कृपया फेरि प्रयास गर्नुहोस्।");
+      return false;
     } finally {
       refreshButton.disabled = false;
     }

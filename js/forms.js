@@ -257,7 +257,7 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
         : err.message === "receipt_too_large" ? "रसिदको फोटो ठूलो छ (८ MB सम्म)। सानो फोटो छान्नुहोस्।"
         : err.message === "receipt_invalid" ? "रसिद JPG, PNG वा WebP फोटो हुनुपर्छ।"
         : err.message === "password_invalid" ? "पासवर्ड ८ देखि ७२ अक्षरको हुनुपर्छ।"
-        : err.message === "account_exists" ? "यो इमेलमा पहिल्यै खाता छ। कृपया लगइन गर्नुहोस्।"
+        : err.message === "account_exists" ? "यो इमेलमा खाता छ। अस्वीकृत आवेदन पुनः बुझाउन सोही इमेल र पासवर्ड प्रयोग गर्नुहोस्।"
         : "केही गडबड भयो। कृपया हामीलाई सिधै इमेल गर्नुहोस्।";
     }
   });

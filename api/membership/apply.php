@@ -35,17 +35,56 @@ try {
     // --- membership number ---
     $pdo->beginTransaction();
     if ($mode === 'new') {
-        $pdo->prepare("INSERT INTO members (email, status) VALUES (?, 'pending')")->execute([$email]);
-        $id = (int)$pdo->lastInsertId();
-        $number = str_pad((string)(100000000000 + $id), 12, '0', STR_PAD_LEFT);
-        $pdo->prepare('UPDATE members SET membership_number = ? WHERE id = ?')->execute([$number, $id]);
-        // login account (role 1 = member); the password is stored only as a hash
-        try {
-            $pdo->prepare('INSERT INTO users (email, password_hash, role_id, membership_number) VALUES (?, ?, 1, ?)')
-                ->execute([$email, password_hash($password, PASSWORD_DEFAULT), $number]);
-        } catch (PDOException $dup) {
-            if ($dup->getCode() === '23000') { $pdo->rollBack(); @unlink($savedPath); json_out(['error' => 'account_exists'], 409); }
-            throw $dup;
+        $existing = $pdo->prepare(
+            'SELECT u.password_hash, u.status AS account_status, u.membership_number,
+                    r.name AS role, m.status AS membership_status
+             FROM users u
+             JOIN roles r ON r.id = u.role_id
+             JOIN members m ON m.membership_number = u.membership_number
+             WHERE u.email = ? LIMIT 1 FOR UPDATE'
+        );
+        $existing->execute([$email]);
+        $existingUser = $existing->fetch(PDO::FETCH_ASSOC);
+
+        if ($existingUser) {
+            $canResubmit = $existingUser['role'] === 'member'
+                && in_array($existingUser['account_status'], ['active', 'disabled'], true)
+                && $existingUser['membership_status'] === 'pending'
+                && password_verify($password, $existingUser['password_hash']);
+            if ($canResubmit) {
+                $declined = $pdo->prepare(
+                    "SELECT 1 FROM applications
+                     WHERE membership_number = ? AND mode = 'new' AND review_status = 'declined'
+                     LIMIT 1"
+                );
+                $declined->execute([$existingUser['membership_number']]);
+                $pending = $pdo->prepare(
+                    "SELECT 1 FROM applications
+                     WHERE membership_number = ? AND mode = 'new' AND review_status = 'pending'
+                     LIMIT 1"
+                );
+                $pending->execute([$existingUser['membership_number']]);
+                $canResubmit = (bool)$declined->fetchColumn() && !$pending->fetchColumn();
+            }
+            if (!$canResubmit) {
+                $pdo->rollBack();
+                @unlink($savedPath);
+                json_out(['error' => 'account_exists'], 409);
+            }
+            $number = $existingUser['membership_number'];
+        } else {
+            $pdo->prepare("INSERT INTO members (email, status) VALUES (?, 'pending')")->execute([$email]);
+            $id = (int)$pdo->lastInsertId();
+            $number = str_pad((string)(100000000000 + $id), 12, '0', STR_PAD_LEFT);
+            $pdo->prepare('UPDATE members SET membership_number = ? WHERE id = ?')->execute([$number, $id]);
+            // Login account (role 1 = member); the password is stored only as a hash.
+            try {
+                $pdo->prepare("INSERT INTO users (email, password_hash, role_id, membership_number, status) VALUES (?, ?, 1, ?, 'disabled')")
+                    ->execute([$email, password_hash($password, PASSWORD_DEFAULT), $number]);
+            } catch (PDOException $dup) {
+                if ($dup->getCode() === '23000') { $pdo->rollBack(); @unlink($savedPath); json_out(['error' => 'account_exists'], 409); }
+                throw $dup;
+            }
         }
     } else {
         $number = trim((string)($_POST['membershipNumber'] ?? ''));

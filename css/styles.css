@@ -76,7 +76,28 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--gold);border-col
 .status{min-height:1.5em;color:var(--primary);font-weight:600}
 .status.error{color:#b42318}
 #receipt-preview-image{width:min(100%,360px);max-height:360px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#fff}
-.member-management-card{max-width:720px;margin-inline:auto}
+.member-management-card{max-width:none;margin-inline:auto}
+.management-heading{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.25rem}
+.management-tabs{display:flex;gap:.35rem;border-bottom:1px solid var(--line);margin-bottom:1.25rem}
+.management-tab{display:flex;align-items:center;gap:.55rem;padding:.7rem 1rem;border:0;border-bottom:3px solid transparent;
+  background:transparent;color:var(--muted);font:600 1rem var(--font);cursor:pointer}
+.management-tab[aria-selected="true"]{border-bottom-color:var(--primary);color:var(--primary-d)}
+.management-tab:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tab-count{display:inline-grid;min-width:1.6rem;height:1.6rem;place-items:center;padding:0 .35rem;border-radius:999px;
+  background:#e8f2fd;color:var(--primary-d);font-size:.8rem}
+.management-panel h2{font-size:1.35rem}
+.member-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.member-table{width:100%;min-width:680px;border-collapse:collapse;text-align:left}
+.member-table th,.member-table td{padding:.7rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+.member-table th{background:#edf4fc;color:var(--primary-d);font-size:.9rem;white-space:nowrap}
+.member-table tbody tr:last-child td{border-bottom:0}
+.member-table .empty-row{text-align:center;color:var(--muted);padding:1.5rem}
+@media (max-width:600px){
+  .management-heading{align-items:stretch;flex-direction:column}
+  .management-heading .btn{text-align:center}
+  .management-tabs{gap:0}
+  .management-tab{flex:1;justify-content:center;padding:.65rem .4rem;font-size:.9rem}
+}
 
 /* Footer */
 #site-footer{background:var(--primary-d);color:#dbe8fb;padding:2.5rem 0 1rem;margin-top:0}

@@ -1,7 +1,7 @@
 // Shared header and footer.
 (function () {
   const cfg = window.GS_CONFIG;
-  const links = [["about","हाम्रो बारेमा"],["programs","कार्यक्रम"],["events","कार्यक्रमहरू"],["team","समिति"],["gallery","तस्बिर"],["contact","सम्पर्क"]];
+  const links = [["about","हाम्रो बारेमा"],["programs","कार्यक्रम"],["events","आगामी कार्यक्रमहरू"],["team","समिति"],["gallery","तस्बिर"],["contact","सम्पर्क"]];
   const nav = links.map(([id, l]) => `<li><a href="index.html#${id}">${l}</a></li>`).join("");
   const convention = '<li class="nav-convention"><button type="button" disabled>अधिवेशन</button></li>';
   const icons = {

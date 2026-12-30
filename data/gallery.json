@@ -1,26 +1,58 @@
 [
- {
-  "src": "assets/image1.jpg",
-  "alt": "विमानस्थलमा स्वागत कार्यक्रम"
- },
- {
-  "src": "assets/image2.jpg",
-  "alt": "चाँदनी रोधी घर, टोकियो – उद्घाटन कार्यक्रम"
- },
- {
-  "src": "assets/image3.jpg",
-  "alt": "उद्घाटन कार्यक्रममा सहभागीहरू"
- },
- {
-  "src": "assets/image4.jpg",
-  "alt": "खादा ओढाएर सम्मान"
- },
- {
-  "src": "assets/image5.jpg",
-  "alt": "सामुदायिक भेला"
- },
- {
-  "src": "assets/image6.jpg",
-  "alt": "भेलामा सहभागीहरू"
- }
+  {
+    "src": "assets/gallery/image1.jpg",
+    "alt": "विमानस्थलमा सदस्यहरूको स्वागत"
+  },
+  {
+    "src": "assets/gallery/image2.jpg",
+    "alt": "चाँदनी रोधी घरको उद्घाटन कार्यक्रममा प्रस्तुति"
+  },
+  {
+    "src": "assets/gallery/image3.jpg",
+    "alt": "उद्घाटन कार्यक्रममा सहभागी महिलाहरू"
+  },
+  {
+    "src": "assets/gallery/image4.jpg",
+    "alt": "खादा ओढाएर सम्मान"
+  },
+  {
+    "src": "assets/gallery/image5.jpg",
+    "alt": "बाहिरी सामुदायिक भेटघाट"
+  },
+  {
+    "src": "assets/gallery/image6.jpg",
+    "alt": "भेलामा सहभागी सदस्यहरू"
+  },
+  {
+    "src": "assets/gallery/image7.jpg",
+    "alt": "परम्परागत गुरुङ पहिरनमा सदस्यहरू"
+  },
+  {
+    "src": "assets/gallery/image8.jpg",
+    "alt": "सामुदायिक कार्यक्रममा सहभागीहरू"
+  },
+  {
+    "src": "assets/gallery/image9.jpg",
+    "alt": "परम्परागत गहनासहित सदस्य"
+  },
+  {
+    "src": "assets/gallery/image10.jpg",
+    "alt": "सामुदायिक बार्बेक्यु कार्यक्रम"
+  },
+  {
+    "src": "assets/gallery/image11.jpg",
+    "alt": "ज्येष्ठ सदस्यलाई स्वागत गर्दै"
+  },
+  {
+    "src": "assets/gallery/image12.jpg",
+    "alt": "कार्यक्रममा प्रमाणपत्र प्रदान"
+  },
+  {
+    "src": "assets/gallery/image14.jpg",
+    "alt": "अधिवेशनमा सहभागी सदस्यहरू"
+  },
+  {
+    "src": "assets/gallery/hero.jpg",
+    "alt": "खुला ठाउँमा गुरुङ समाजका सदस्यहरूको सामूहिक तस्बिर"
+  }
 ]

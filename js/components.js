@@ -47,6 +47,17 @@
       .then(u => {
         const li = u && document.querySelector("#nav .nav-login");
         if (!li) return;
+        if (u.role === "admin" || u.role === "super_admin") {
+          document.querySelector('#nav a[href="index.html#contact"]')?.closest("li")?.remove();
+          const item = document.createElement("li");
+          const link = document.createElement("a");
+          link.href = "member-management.html";
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = window.GS_I18N.t("सदस्य व्यवस्थापन");
+          item.append(link);
+          li.parentNode.insertBefore(item, li);
+        }
         li.classList.add("nav-user");
         li.innerHTML = '<span class="nav-welcome"></span><a href="#" class="nav-logout"></a>';
         li.querySelector(".nav-welcome").textContent = (u.first_name ? "Welcome " + u.first_name : "Welcome");

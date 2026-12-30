@@ -76,6 +76,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--gold);border-col
 .status{min-height:1.5em;color:var(--primary);font-weight:600}
 .status.error{color:#b42318}
 #receipt-preview-image{width:min(100%,360px);max-height:360px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#fff}
+.member-management-card{max-width:720px;margin-inline:auto}
 
 /* Footer */
 #site-footer{background:var(--primary-d);color:#dbe8fb;padding:2.5rem 0 1rem;margin-top:0}

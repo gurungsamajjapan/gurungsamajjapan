@@ -21,7 +21,7 @@
       button.disabled = true; status.classList.remove("error"); status.textContent = t("जाँच हुँदैछ…");
       try {
         const res = await post("/api/auth/login", { email: loginForm.email.value.trim(), password: loginForm.password.value });
-        if (res.ok) { location.href = "account.html"; return; }
+        if (res.ok) { location.href = "index.html"; return; }
         status.classList.add("error");
         if (res.status === 401 || res.status === 400) { status.textContent = t("इमेल वा पासवर्ड मिलेन।"); mark(true); }
         else if (res.status === 429) status.textContent = t("धेरै प्रयास गरियो। केही बेरपछि फेरि प्रयास गर्नुहोस्।");

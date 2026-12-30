@@ -15,7 +15,7 @@
   }).join("");
   const login = cfg.features.memberLogin ? `<li class="nav-login"><a href="login.html">लगइन</a></li>` : "";
   const selectedLanguage = window.GS_I18N.language;
-  const musicControl = document.getElementById("team-list") ? `
+  const musicControl = (document.getElementById("team-list") || document.body.classList.contains("auth-page")) ? `
     <div class="music-control">
       <audio id="site-music" src="song.wav" preload="none"></audio>
       <button type="button" data-music-toggle aria-label="Play" title="Play" aria-pressed="false">
@@ -40,6 +40,26 @@
         <div class="nav-foot"><a href="mailto:${cfg.email}">${cfg.email}</a></div>
       </nav>
     </div>`;
+  // Signed in? Show a small welcome + log out inside the menu instead of a separate page.
+  if (cfg.features.memberLogin) {
+    fetch("/api/auth/me", { credentials: "same-origin", cache: "no-store", headers: { Accept: "application/json" } })
+      .then(r => r.ok ? r.json() : null)
+      .then(u => {
+        const li = u && document.querySelector("#nav .nav-login");
+        if (!li) return;
+        li.classList.add("nav-user");
+        li.innerHTML = '<span class="nav-welcome"></span><a href="#" class="nav-logout"></a>';
+        li.querySelector(".nav-welcome").textContent = (u.first_name ? "Welcome " + u.first_name : "Welcome");
+        const out = li.querySelector(".nav-logout");
+        out.textContent = window.GS_I18N.t("लगआउट");
+        out.addEventListener("click", async ev => {
+          ev.preventDefault();
+          try { await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: "{}" }); }
+          finally { location.reload(); }
+        });
+      })
+      .catch(() => {});
+  }
   const music = document.getElementById("site-music");
   if (music) {
     const musicButton = document.querySelector("[data-music-toggle]");

@@ -4,6 +4,8 @@ CREATE TABLE IF NOT EXISTS members (
   membership_number CHAR(12) NULL UNIQUE,
   email VARCHAR(254) NOT NULL,
   status ENUM('pending','active') NOT NULL DEFAULT 'pending',
+  renewed_at DATETIME NULL,          -- when payment was last approved
+  expiry_at DATE NULL,               -- NULL = lifetime member (or not approved yet)
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   INDEX members_email_idx (email)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -189,6 +189,7 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
   const cleanup = () => {
     document.documentElement.classList.remove("modal-open");
     form.reset(); renewalForm.reset(); resetRenewal(); setRenewalStatus("");
+    form.querySelectorAll('[data-nav="back"]').forEach(b => { b.disabled = false; });
     clearReceiptPreview(); receiptStatus.textContent = ""; status.textContent = ""; status.classList.remove("success", "error");
     form.hidden = true; renewalForm.hidden = true; memberChoice.hidden = false;
   };
@@ -237,6 +238,7 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
         if (GS_CONFIG.features.payments) { await GS_API.createCheckout([{ plan: data.plan }]); return; } // redirects to hosted checkout
         await GS_API.submitForm("membership", data);
       }
+      steps[steps.length - 1].querySelectorAll('[data-nav="back"]').forEach(b => { b.disabled = true; });
       status.classList.add("success");
       status.textContent = "Application Submitted Successfully..!! " +
         (issuedNumber ? `Your Membership Number: ${issuedNumber}. ` : "") +

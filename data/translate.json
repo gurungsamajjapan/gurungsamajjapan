@@ -332,25 +332,17 @@
       "ne": "समुदाय निर्माण",
       "en": "Building Community"
     },
-    "सहयोग, मार्गदर्शन र अपनत्वका लागि साथी र परिवारहरूको सञ्जाल।": {
-      "ne": "सहयोग, मार्गदर्शन र अपनत्वका लागि साथी र परिवारहरूको सञ्जाल।",
-      "en": "A network of friends and families offering support, guidance, and a sense of belonging."
+    "मैत्रीपूर्ण भेटघाट, आपसी सहयोग र सामुदायिक गतिविधिमार्फत जापानभरका गुरुङ परिवारलाई जोड्ने।": {
+      "ne": "मैत्रीपूर्ण भेटघाट, आपसी सहयोग र सामुदायिक गतिविधिमार्फत जापानभरका गुरुङ परिवारलाई जोड्ने।",
+      "en": "Bringing Gurung families across Japan together through welcoming gatherings, mutual support, and meaningful community activities."
     },
     "सांस्कृतिक संरक्षण": {
       "ne": "सांस्कृतिक संरक्षण",
       "en": "Cultural Preservation"
     },
-    "भाषा, पहिरन, संगीत र चाडपर्वलाई आउने पुस्ताका लागि जीवित राख्ने।": {
-      "ne": "भाषा, पहिरन, संगीत र चाडपर्वलाई आउने पुस्ताका लागि जीवित राख्ने।",
-      "en": "Keeping our language, clothing, music, and festivals alive for future generations."
-    },
-    "अन्तरसांस्कृतिक सम्बन्ध": {
-      "ne": "अन्तरसांस्कृतिक सम्बन्ध",
-      "en": "Intercultural Connections"
-    },
-    "जापानी छिमेकी र स्थानीय कार्यक्रमहरूसँग हाम्रो संस्कृति साझा गर्ने।": {
-      "ne": "जापानी छिमेकी र स्थानीय कार्यक्रमहरूसँग हाम्रो संस्कृति साझा गर्ने।",
-      "en": "Sharing our culture with Japanese neighbors and at local events."
+    "गुरुङ भाषा, संगीत, परम्परागत पहिरन, रीतिरिवाज र चाडपर्वलाई नयाँ पुस्तासँग बाँड्दै जीवन्त राख्ने।": {
+      "ne": "गुरुङ भाषा, संगीत, परम्परागत पहिरन, रीतिरिवाज र चाडपर्वलाई नयाँ पुस्तासँग बाँड्दै जीवन्त राख्ने।",
+      "en": "Keeping Gurung language, music, traditional attire, customs, and festivals alive by sharing them with younger generations."
     },
     "हाम्रा कार्यक्रम": {
       "ne": "हाम्रा कार्यक्रम",
@@ -360,49 +352,33 @@
       "ne": "सांस्कृतिक चाडपर्व",
       "en": "Cultural Festivals"
     },
-    "वार्षिक तमु ल्होसार उत्सव": {
-      "ne": "वार्षिक तमु ल्होसार उत्सव",
-      "en": "Annual Tamu Losar Festival"
+    "वार्षिक तमु ल्होसार र गुरुङ सांस्कृतिक प्रस्तुति": {
+      "ne": "वार्षिक तमु ल्होसार र गुरुङ सांस्कृतिक प्रस्तुति",
+      "en": "Annual Tamu Losar with Gurung music and dance."
     },
-    "दशैँ र तिहार भेला": {
-      "ne": "दशैँ र तिहार भेला",
-      "en": "Dashain and Tihar Gathering"
+    "दशैँ–तिहारका पारिवारिक भेला": {
+      "ne": "दशैँ–तिहारका पारिवारिक भेला",
+      "en": "Family gatherings for Dashain and Tihar."
     },
-    "सामुदायिक सांस्कृतिक साँझ": {
-      "ne": "सामुदायिक सांस्कृतिक साँझ",
-      "en": "Community Cultural Evening"
+    "गुरुङ गीत र नृत्यसहित सांस्कृतिक साँझ": {
+      "ne": "गुरुङ गीत र नृत्यसहित सांस्कृतिक साँझ",
+      "en": "Cultural evenings with Gurung music and dance."
     },
     "सामुदायिक भेला": {
       "ne": "सामुदायिक भेला",
       "en": "Community Gatherings"
     },
-    "नियमित भेटघाट": {
-      "ne": "नियमित भेटघाट",
-      "en": "Regular Meetups"
+    "सदस्यहरूका नियमित भेटघाट": {
+      "ne": "सदस्यहरूका नियमित भेटघाट",
+      "en": "Regular member meetups."
     },
-    "परिवार र नयाँ आउनेहरूलाई सहयोग": {
-      "ne": "परिवार र नयाँ आउनेहरूलाई सहयोग",
-      "en": "Support for Families and New Arrivals"
+    "परिवार र नवआगन्तुकलाई सहयोग": {
+      "ne": "परिवार र नवआगन्तुकलाई सहयोग",
+      "en": "Support for families and newcomers."
     },
-    "खेलकुद र पिकनिक": {
-      "ne": "खेलकुद र पिकनिक",
-      "en": "Sports and Picnics"
-    },
-    "अन्तरसांस्कृतिक कार्यक्रम": {
-      "ne": "अन्तरसांस्कृतिक कार्यक्रम",
-      "en": "Intercultural Events"
-    },
-    "स्थानीय उत्सवहरूमा सहभागिता": {
-      "ne": "स्थानीय उत्सवहरूमा सहभागिता",
-      "en": "Participation in Local Festivals"
-    },
-    "सांस्कृतिक प्रदर्शन": {
-      "ne": "सांस्कृतिक प्रदर्शन",
-      "en": "Cultural Performances"
-    },
-    "बालबालिकाका लागि भाषा तथा संस्कृति कक्षा": {
-      "ne": "बालबालिकाका लागि भाषा तथा संस्कृति कक्षा",
-      "en": "Language and Culture Classes for Children"
+    "खेलकुद र पारिवारिक पिकनिक": {
+      "ne": "खेलकुद र पारिवारिक पिकनिक",
+      "en": "Sports and family picnics."
     },
     "सदस्यता नवीकरण": {
       "ne": "सदस्यता नवीकरण",

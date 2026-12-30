@@ -13,7 +13,7 @@
     const url = cfg.social[k] || "#", off = url === "#";
     return `<a class="social ${k}${off ? " off" : ""}" href="${url}" aria-label="${names[k]}" title="${names[k]}"${off ? ' aria-disabled="true" tabindex="-1"' : ' target="_blank" rel="noopener noreferrer"'}>${icons[k]}</a>`;
   }).join("");
-  const login = cfg.features.memberLogin ? `<li><a href="login.html">लगइन</a></li>` : "";
+  const login = cfg.features.memberLogin ? `<li class="nav-login"><a href="login.html">लगइन</a></li>` : "";
   const selectedLanguage = window.GS_I18N.language;
   const musicControl = document.getElementById("team-list") ? `
     <div class="music-control">

@@ -17,6 +17,8 @@ try {
     rate_limit($pdo, $cfg);
     $mode = ($_POST['mode'] ?? '') === 'renew' ? 'renew' : 'new';
     $email = clean_email($_POST['email'] ?? null);
+    $password = (string)($_POST['password'] ?? '');
+    if ($mode === 'new' && (strlen($password) < 8 || strlen($password) > 72)) json_out(['error' => 'password_invalid'], 400);
 
     // --- receipt image ---
     $f = $_FILES['receipt'] ?? null;
@@ -37,6 +39,14 @@ try {
         $id = (int)$pdo->lastInsertId();
         $number = str_pad((string)(100000000000 + $id), 12, '0', STR_PAD_LEFT);
         $pdo->prepare('UPDATE members SET membership_number = ? WHERE id = ?')->execute([$number, $id]);
+        // login account (role 1 = member); the password is stored only as a hash
+        try {
+            $pdo->prepare('INSERT INTO users (email, password_hash, role_id, membership_number) VALUES (?, ?, 1, ?)')
+                ->execute([$email, password_hash($password, PASSWORD_DEFAULT), $number]);
+        } catch (PDOException $dup) {
+            if ($dup->getCode() === '23000') { $pdo->rollBack(); @unlink($savedPath); json_out(['error' => 'account_exists'], 409); }
+            throw $dup;
+        }
     } else {
         $number = trim((string)($_POST['membershipNumber'] ?? ''));
         $st = $pdo->prepare("SELECT 1 FROM members WHERE membership_number = ? AND email = ? AND status = 'active' LIMIT 1");

@@ -20,18 +20,18 @@ function json_out(array $body, int $status = 200): never {
     exit;
 }
 
-function guard_request(bool $json = true): array {
+function guard_request(bool $json = true, string $method = 'POST'): array {
     $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
     // Same-origin requests from the site itself may omit Origin; cross-site ones must be allow-listed.
     if ($origin !== '') {
         if (!in_array($origin, ALLOWED_ORIGINS, true)) json_out(['error' => 'forbidden'], 403);
         header('Access-Control-Allow-Origin: ' . $origin);
         header('Vary: Origin');
-        header('Access-Control-Allow-Methods: POST, OPTIONS');
+        header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
         header('Access-Control-Allow-Headers: Content-Type');
     }
     if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') { http_response_code(204); exit; }
-    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') json_out(['error' => 'method_not_allowed'], 405);
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== $method) json_out(['error' => 'method_not_allowed'], 405);
     if (!$json) return []; // multipart/form-data: fields are in $_POST, files in $_FILES
     if (stripos($_SERVER['CONTENT_TYPE'] ?? '', 'application/json') !== 0) json_out(['error' => 'unsupported_media_type'], 415);
     $raw = file_get_contents('php://input', false, null, 0, MAX_BODY_BYTES + 1);
@@ -80,4 +80,12 @@ function clean_email(mixed $v): string {
     $e = is_string($v) ? strtolower(trim($v)) : '';
     if ($e === '' || strlen($e) > 254 || !filter_var($e, FILTER_VALIDATE_EMAIL)) json_out(['error' => 'invalid_input'], 400);
     return $e;
+}
+
+// Login sessions: HttpOnly + Secure + SameSite=Strict cookie (the site calls these endpoints same-origin).
+function start_session(): void {
+    if (session_status() === PHP_SESSION_ACTIVE) return;
+    session_name('gsj_session');
+    session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'secure' => true, 'httponly' => true, 'samesite' => 'Strict']);
+    session_start();
 }

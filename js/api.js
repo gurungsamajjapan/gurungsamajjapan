@@ -60,9 +60,10 @@
       const base = cfg.membershipApiBase.replace(/\/+$/, "");
       const res = await fetch(`${base}/api/membership/apply`, { method: "POST", cache: "no-store", body: formData });
       if (res.status === 429) throw new Error("verification_rate_limited");
-      if (res.status === 413 || res.status === 400) {
+      if (res.status === 413 || res.status === 400 || res.status === 409) {
         const body = await res.json().catch(() => ({}));
-        throw new Error(body.error === "receipt_too_large" || body.error === "receipt_invalid" ? body.error : "verification_unavailable");
+        const known = ["receipt_too_large", "receipt_invalid", "password_invalid", "account_exists"];
+        throw new Error(known.includes(body.error) ? body.error : "verification_unavailable");
       }
       if (!res.ok) throw new Error("verification_unavailable");
       const result = await res.json();

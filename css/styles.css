@@ -441,3 +441,11 @@ html.modal-open{overflow:hidden}
 #receipt-status.success::before{content:"\2713\00a0"}
 #member-status.success strong{letter-spacing:.08em}
 #receipt-preview img{max-height:180px;width:auto;max-width:100%;object-fit:contain}
+/* menu: links left-aligned, only Login centred */
+#site-header nav ul a{justify-content:flex-start;text-align:left}
+#site-header nav ul li.nav-login a{justify-content:center;text-align:center}
+
+.auth-card{max-width:440px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;box-shadow:0 6px 24px rgba(15,40,80,.08)}
+.auth-card .btn{margin-top:.4rem}
+.acct{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1rem;margin:0 0 1rem}
+.acct dt{font-weight:700;color:var(--primary-d)}.acct dd{margin:0;overflow-wrap:anywhere}

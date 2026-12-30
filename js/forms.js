@@ -183,6 +183,7 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
     if (dirty() && !confirm(GS_I18N.t("बाहिर निस्कने? भरिएको विवरण हट्नेछ।"))) return;
     closeDialog();
   };
+  form.addEventListener("input", e => { if (e.target.name === "password" || e.target.name === "password2") form.password2.setCustomValidity(""); });
   document.getElementById("member-close").addEventListener("click", requestClose);
   dialog.addEventListener("cancel", e => { e.preventDefault(); requestClose(); });
   dialog.addEventListener("click", e => { if (e.target === dialog) requestClose(); });
@@ -209,6 +210,9 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
       setRenewalStatus("");
       return;
     }
+    if (dir > 0 && i === 0 && mode === "new") {
+      form.password2.setCustomValidity(form.password.value === form.password2.value ? "" : GS_I18N.t("पासवर्ड मिलेन।"));
+    }
     if (dir > 0) {
       const bad = [...steps[i].querySelectorAll("input,select")].find(f => !f.checkValidity());
       if (bad) { bad.reportValidity(); return; }
@@ -230,11 +234,12 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
     try {
       if (GS_CONFIG.membershipApiBase) {
         // details + receipt image go to the server; new members get the next unique 12-digit number
-        const fd = new FormData(form); fd.delete("website"); fd.set("mode", mode);
+        const fd = new FormData(form); fd.delete("website"); fd.delete("password2"); fd.set("mode", mode);
         fd.append("receipt", receiptInput.files[0]);
         issuedNumber = (await GS_API.submitApplication(fd)).membershipNumber || "";
       } else {
         const data = Object.fromEntries(new FormData(form)); delete data.website; data.mode = mode;
+        delete data.password; delete data.password2; // never send a password by email
         if (GS_CONFIG.features.payments) { await GS_API.createCheckout([{ plan: data.plan }]); return; } // redirects to hosted checkout
         await GS_API.submitForm("membership", data);
       }
@@ -251,6 +256,8 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
         ? "धेरै प्रयास गरियो। केही बेरपछि फेरि प्रयास गर्नुहोस्।"
         : err.message === "receipt_too_large" ? "रसिदको फोटो ठूलो छ (८ MB सम्म)। सानो फोटो छान्नुहोस्।"
         : err.message === "receipt_invalid" ? "रसिद JPG, PNG वा WebP फोटो हुनुपर्छ।"
+        : err.message === "password_invalid" ? "पासवर्ड ८ देखि ७२ अक्षरको हुनुपर्छ।"
+        : err.message === "account_exists" ? "यो इमेलमा पहिल्यै खाता छ। कृपया लगइन गर्नुहोस्।"
         : "केही गडबड भयो। कृपया हामीलाई सिधै इमेल गर्नुहोस्।";
     }
   });

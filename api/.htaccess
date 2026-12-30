@@ -1,4 +1,5 @@
-# /api/membership/verify and /api/membership/register -> the .php files
+# /api/membership/* and /api/auth/* -> the .php files
 RewriteEngine On
 RewriteRule ^membership/(verify|register|apply)$ membership/$1.php [L]
+RewriteRule ^auth/(login|logout|me)$ auth/$1.php [L]
 Options -Indexes

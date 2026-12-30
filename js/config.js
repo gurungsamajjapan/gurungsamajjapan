@@ -12,7 +12,7 @@ window.GS_CONFIG = {
   features: {
     reservations: false,   // event booking buttons
     payments: false,       // online card payment (Stripe etc.)
-    memberLogin: false     // login link in header
+    memberLogin: true      // login link in the menu
   },
   apiBase: "",             // e.g. "https://api.example.jp/v1" ("" = static mode)
   membershipApiBase: "https://gurungsamajjapan.com",   // PHP API on Hostinger (api/membership/*)

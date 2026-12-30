@@ -56,9 +56,9 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
       receiptStatus.textContent = GS_I18N.t("तस्बिर फाइल मात्र छान्नुहोस्।");
       return;
     }
-    if (file.size > 10 * 1024 * 1024) {
+    if (file.size > 8 * 1024 * 1024) {
       receiptInput.value = "";
-      receiptStatus.textContent = GS_I18N.t("फाइल १० MB भन्दा ठूलो हुनु हुँदैन।");
+      receiptStatus.textContent = GS_I18N.t("फाइल ८ MB भन्दा ठूलो हुनु हुँदैन।");
       return;
     }
     receiptUrl = URL.createObjectURL(file);
@@ -227,16 +227,16 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
     submitButton.disabled = true;
     let issuedNumber = "";
     try {
-      if (mode === "new" && GS_CONFIG.membershipApiBase) {
-        // new members get the next unique, auto-incrementing 12-digit number on submit
-        const email = detailFields.find(f => f.name === "email").value.trim().toLowerCase();
-        issuedNumber = await GS_API.registerMember(email);
-        renewalNumber.value = issuedNumber;
-        renewalNumber.disabled = false;
+      if (GS_CONFIG.membershipApiBase) {
+        // details + receipt image go to the server; new members get the next unique 12-digit number
+        const fd = new FormData(form); fd.delete("website"); fd.set("mode", mode);
+        fd.append("receipt", receiptInput.files[0]);
+        issuedNumber = (await GS_API.submitApplication(fd)).membershipNumber || "";
+      } else {
+        const data = Object.fromEntries(new FormData(form)); delete data.website; data.mode = mode;
+        if (GS_CONFIG.features.payments) { await GS_API.createCheckout([{ plan: data.plan }]); return; } // redirects to hosted checkout
+        await GS_API.submitForm("membership", data);
       }
-      const data = Object.fromEntries(new FormData(form)); delete data.website; data.mode = mode;
-      if (GS_CONFIG.features.payments) { await GS_API.createCheckout([{ plan: data.plan }]); return; } // redirects to hosted checkout
-      const r = await GS_API.submitForm("membership", data);
       status.classList.add("success");
       status.textContent = "Application Submitted Successfully..!! " +
         (issuedNumber ? `Your Membership Number: ${issuedNumber}. ` : "") +
@@ -247,6 +247,8 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
       status.classList.add("error");
       status.textContent = err.message === "verification_rate_limited"
         ? "धेरै प्रयास गरियो। केही बेरपछि फेरि प्रयास गर्नुहोस्।"
+        : err.message === "receipt_too_large" ? "रसिदको फोटो ठूलो छ (८ MB सम्म)। सानो फोटो छान्नुहोस्।"
+        : err.message === "receipt_invalid" ? "रसिद JPG, PNG वा WebP फोटो हुनुपर्छ।"
         : "केही गडबड भयो। कृपया हामीलाई सिधै इमेल गर्नुहोस्।";
     }
   });

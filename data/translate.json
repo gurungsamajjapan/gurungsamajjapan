@@ -952,10 +952,6 @@
       "ne": "तस्बिर फाइल मात्र छान्नुहोस्।",
       "en": "Only image files are supported."
     },
-    "फाइल १० MB भन्दा ठूलो हुनु हुँदैन।": {
-      "ne": "फाइल १० MB भन्दा ठूलो हुनु हुँदैन।",
-      "en": "The image must be 10 MB or smaller."
-    },
     "फोटो पूर्वावलोकन गर्न सकिएन। अर्को छवि छान्नुहोस्।": {
       "ne": "फोटो पूर्वावलोकन गर्न सकिएन। अर्को छवि छान्नुहोस्।",
       "en": "Could not preview the image. Please choose another one."
@@ -1015,6 +1011,10 @@
     "हाम्रो ध्येय आपसी सम्मान, सांस्कृतिक गौरव र अपनत्वको भावना बढाउनु तथा दैनिक जीवनमा चुनौती सामना गरिरहेका व्यक्ति र परिवारहरूलाई सहयोग गर्नु हो। हामी हाम्रो मातृभूमि नेपालसँगको अर्थपूर्ण सम्बन्ध कायम राख्न पनि प्रयासरत छौँ।": {
       "ne": "हाम्रो ध्येय आपसी सम्मान, सांस्कृतिक गौरव र अपनत्वको भावना बढाउनु तथा दैनिक जीवनमा चुनौती सामना गरिरहेका व्यक्ति र परिवारहरूलाई सहयोग गर्नु हो। हामी हाम्रो मातृभूमि नेपालसँगको अर्थपूर्ण सम्बन्ध कायम राख्न पनि प्रयासरत छौँ।",
       "en": "Our mission is to foster mutual respect, cultural pride, and a strong sense of belonging while supporting individuals and families facing challenges in everyday life. We also aim to maintain meaningful connections with our homeland, Nepal."
+    },
+    "फाइल ८ MB भन्दा ठूलो हुनु हुँदैन।": {
+      "ne": "फाइल ८ MB भन्दा ठूलो हुनु हुँदैन।",
+      "en": "The image must be 8 MB or smaller."
     }
   }
 }

@@ -20,7 +20,7 @@ function json_out(array $body, int $status = 200): never {
     exit;
 }
 
-function guard_request(): array {
+function guard_request(bool $json = true): array {
     $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
     // Same-origin requests from the site itself may omit Origin; cross-site ones must be allow-listed.
     if ($origin !== '') {
@@ -32,6 +32,7 @@ function guard_request(): array {
     }
     if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') { http_response_code(204); exit; }
     if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') json_out(['error' => 'method_not_allowed'], 405);
+    if (!$json) return []; // multipart/form-data: fields are in $_POST, files in $_FILES
     if (stripos($_SERVER['CONTENT_TYPE'] ?? '', 'application/json') !== 0) json_out(['error' => 'unsupported_media_type'], 415);
     $raw = file_get_contents('php://input', false, null, 0, MAX_BODY_BYTES + 1);
     if ($raw === false || strlen($raw) > MAX_BODY_BYTES) json_out(['error' => 'request_too_large'], 413);

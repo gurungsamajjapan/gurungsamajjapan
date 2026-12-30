@@ -54,6 +54,22 @@
       return result.membershipNumber;
     },
 
+    // Final membership submit (details + receipt image) -> stored on the server.
+    async submitApplication(formData) {
+      if (!cfg.membershipApiBase) throw new Error("verification_not_configured");
+      const base = cfg.membershipApiBase.replace(/\/+$/, "");
+      const res = await fetch(`${base}/api/membership/apply`, { method: "POST", cache: "no-store", body: formData });
+      if (res.status === 429) throw new Error("verification_rate_limited");
+      if (res.status === 413 || res.status === 400) {
+        const body = await res.json().catch(() => ({}));
+        throw new Error(body.error === "receipt_too_large" || body.error === "receipt_invalid" ? body.error : "verification_unavailable");
+      }
+      if (!res.ok) throw new Error("verification_unavailable");
+      const result = await res.json();
+      if (!result || result.ok !== true) throw new Error("verification_unavailable");
+      return result;
+    },
+
     // Contact / membership forms.
     // Dynamic: POST {apiBase}/<kind>. Else formEndpoint. Else mailto.
     async submitForm(kind, data) {

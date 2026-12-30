@@ -13,3 +13,19 @@ CREATE TABLE IF NOT EXISTS verification_attempts (
   window_start INT UNSIGNED NOT NULL,
   attempts INT UNSIGNED NOT NULL
 ) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS applications (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  membership_number CHAR(12) NOT NULL,
+  mode ENUM('new','renew') NOT NULL,
+  name VARCHAR(200) NOT NULL DEFAULT '',
+  email VARCHAR(254) NOT NULL,
+  phone VARCHAR(40) NOT NULL DEFAULT '',
+  postal VARCHAR(12) NOT NULL DEFAULT '',
+  prefecture VARCHAR(40) NOT NULL DEFAULT '',
+  address VARCHAR(300) NOT NULL DEFAULT '',
+  plan VARCHAR(60) NOT NULL DEFAULT '',
+  receipt_file VARCHAR(80) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX applications_number_idx (membership_number)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

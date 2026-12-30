@@ -38,6 +38,7 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
 
   const clearReceiptPreview = () => {
     submitButton.disabled = true;
+    receiptStatus.classList.remove("success");
     receiptPreview.hidden = true;
     receiptImage.removeAttribute("src");
     receiptFileName.textContent = "";
@@ -68,7 +69,8 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
   });
   receiptImage.addEventListener("load", () => {
     submitButton.disabled = false;
-    receiptStatus.textContent = "";
+    receiptStatus.classList.add("success");
+    receiptStatus.textContent = "Receipt uploaded successfully.";
   });
   receiptImage.addEventListener("error", () => {
     clearReceiptPreview();
@@ -97,7 +99,6 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
     renewalEmail.value = "";
     renewalEmail.disabled = true;
     detailFields.forEach(field => { field.disabled = false; });
-    document.getElementById("payment-member").hidden = true;
   };
   const renewalFields = [renewalForm.elements.membershipNumber, renewalForm.elements.email];
   const setRenewalStatus = (message, isError = false, markFields = false) => {
@@ -176,7 +177,6 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
     }
   });
 
-  let issued = { email: "", number: "" };
   const dirty = () => !form.hidden && !status.classList.contains("success") &&
     [...form.querySelectorAll("input:not([type=hidden]):not([type=file]),select")].some(f => f.value && f.name !== "plan");
   const requestClose = () => {
@@ -190,7 +190,6 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
     document.documentElement.classList.remove("modal-open");
     form.reset(); renewalForm.reset(); resetRenewal(); setRenewalStatus("");
     clearReceiptPreview(); receiptStatus.textContent = ""; status.textContent = ""; status.classList.remove("success", "error");
-    issued = { email: "", number: "" };
     form.hidden = true; renewalForm.hidden = true; memberChoice.hidden = false;
   };
   const closeDialog = () => { dialog.close(); cleanup(); };
@@ -204,7 +203,6 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
       renewalNumber.disabled = true;
       renewalEmail.value = "";
       renewalEmail.disabled = true;
-      document.getElementById("payment-member").hidden = true;
       detailFields.forEach(field => { field.disabled = false; });
       renewalForm.hidden = false;
       setRenewalStatus("");
@@ -214,33 +212,7 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
       const bad = [...steps[i].querySelectorAll("input,select")].find(f => !f.checkValidity());
       if (bad) { bad.reportValidity(); return; }
     }
-    if (dir > 0 && i === 1) {
-      updateSummary();
-      if (mode === "new" && !GS_CONFIG.membershipApiBase) {
-        // static mode: no backend to issue a unique number yet
-        document.getElementById("payment-member-number").textContent = GS_I18N.t("(भुक्तानी पुष्टि भएपछि प्रदान गरिनेछ)");
-        document.getElementById("payment-member").hidden = false;
-      } else if (mode === "new") {
-        // new members get the next unique 12-digit number (reused if they step back and forth)
-        const email = detailFields.find(f => f.name === "email").value.trim().toLowerCase();
-        if (issued.email !== email) {
-          t.disabled = true;
-          try { issued = { email, number: await GS_API.registerMember(email) }; }
-          catch (err) {
-            t.disabled = false;
-            alert(GS_I18N.t(err.message === "verification_rate_limited"
-              ? "धेरै प्रयास गरियो। केही बेरपछि फेरि प्रयास गर्नुहोस्।"
-              : "सदस्यता नम्बर बनाउन सकिएन। कृपया पछि फेरि प्रयास गर्नुहोस्।"));
-            return;
-          }
-          t.disabled = false;
-        }
-        renewalNumber.value = issued.number;
-        renewalNumber.disabled = false;
-        document.getElementById("payment-member-number").textContent = issued.number;
-        document.getElementById("payment-member").hidden = false;
-      }
-    }
+    if (dir > 0 && i === 1) updateSummary();
     show(Math.max(0, Math.min(steps.length - 1, i + dir)));
   });
 
@@ -251,13 +223,31 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
       receiptStatus.textContent = GS_I18N.t("आवेदन बुझाउनुअघि रसिदको फोटो छान्नुहोस्।");
       return;
     }
-    const data = Object.fromEntries(new FormData(form)); delete data.website; data.mode = mode;
     status.classList.remove("success", "error"); status.textContent = "बुझाइँदैछ…";
+    submitButton.disabled = true;
+    let issuedNumber = "";
     try {
+      if (mode === "new" && GS_CONFIG.membershipApiBase) {
+        // new members get the next unique, auto-incrementing 12-digit number on submit
+        const email = detailFields.find(f => f.name === "email").value.trim().toLowerCase();
+        issuedNumber = await GS_API.registerMember(email);
+        renewalNumber.value = issuedNumber;
+        renewalNumber.disabled = false;
+      }
+      const data = Object.fromEntries(new FormData(form)); delete data.website; data.mode = mode;
       if (GS_CONFIG.features.payments) { await GS_API.createCheckout([{ plan: data.plan }]); return; } // redirects to hosted checkout
       const r = await GS_API.submitForm("membership", data);
       status.classList.add("success");
-      status.textContent = "Application Submitted Successfully..!! Please wait until admin confirms your payment. (It might take 24-48 hours)";
-    } catch (err) { status.classList.add("error"); status.textContent = "केही गडबड भयो। कृपया हामीलाई सिधै इमेल गर्नुहोस्।"; }
+      status.textContent = "Application Submitted Successfully..!! " +
+        (issuedNumber ? `Your Membership Number: ${issuedNumber}. ` : "") +
+        "Please wait until admin confirms your payment. (It might take 24-48 hours)";
+      status.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    } catch (err) {
+      submitButton.disabled = false;
+      status.classList.add("error");
+      status.textContent = err.message === "verification_rate_limited"
+        ? "धेरै प्रयास गरियो। केही बेरपछि फेरि प्रयास गर्नुहोस्।"
+        : "केही गडबड भयो। कृपया हामीलाई सिधै इमेल गर्नुहोस्।";
+    }
   });
 })();

@@ -5,3 +5,4 @@ node_modules/
 worker/private-data/
 worker/.wrangler/
 worker/.dev.vars
+membership-config.php

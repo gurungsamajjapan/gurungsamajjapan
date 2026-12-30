@@ -1,0 +1,4 @@
+# /api/membership/verify and /api/membership/register -> the .php files
+RewriteEngine On
+RewriteRule ^membership/(verify|register)$ membership/$1.php [L]
+Options -Indexes

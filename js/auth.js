@@ -34,17 +34,12 @@
   const account = document.getElementById("account");
   if (account) {
     const loading = document.getElementById("acct-loading");
-    const set = (id, v) => { document.getElementById(id).textContent = v || "—"; };
     fetch("/api/auth/me", { credentials: "same-origin", cache: "no-store", headers: { Accept: "application/json" } })
       .then(async res => {
         if (res.status === 401) { location.href = "login.html"; return; }
         if (!res.ok) throw new Error("me");
         const u = await res.json();
-        const roles = { member: "सदस्य", admin: "एडमिन", super_admin: "सुपर एडमिन" };
-        set("acct-email", u.email); set("acct-role", t(roles[u.role] || u.role)); set("acct-number", u.membership_number);
-        set("acct-status", u.membership_status === "active" ? t("सक्रिय") : u.membership_status === "pending" ? t("पुष्टि हुन बाँकी") : "");
-        set("acct-renewed", u.renewed_at ? u.renewed_at.slice(0, 10) : ""); set("acct-expiry", u.expiry_at || (u.membership_status === "active" ? t("आजीवन / तोकिएको छैन") : ""));
-        document.getElementById("acct-admin").hidden = u.role === "member";
+        document.getElementById("welcome").textContent = u.first_name ? `Welcome ${u.first_name}` : "Welcome";
         loading.hidden = true; account.hidden = false;
       })
       .catch(() => { loading.classList.add("error"); loading.textContent = t("खाता लोड गर्न सकिएन।"); });

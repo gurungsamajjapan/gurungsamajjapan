@@ -43,9 +43,9 @@ function guard_request(bool $json = true): array {
 
 function load_config(): array {
     $path = dirname($_SERVER['DOCUMENT_ROOT']) . '/membership-config.php';
-    if (!is_file($path)) json_out(['error' => 'verification_unavailable'], 503);
+    if (!is_file($path)) json_out(['error' => 'config_file_missing'], 503);
     $cfg = require $path;
-    return is_array($cfg) ? $cfg : json_out(['error' => 'verification_unavailable'], 503);
+    return is_array($cfg) ? $cfg : json_out(['error' => 'config_file_invalid'], 503);
 }
 
 function db(array $cfg): PDO {
@@ -57,7 +57,8 @@ function db(array $cfg): PDO {
         );
     } catch (Throwable $e) {
         error_log('membership db connect failed: ' . $e->getMessage());
-        json_out(['error' => 'verification_unavailable'], 503);
+        // code 1045 = wrong user/password, 1049 = wrong database name, 2002 = wrong host
+        json_out(['error' => 'db_connect_failed', 'code' => (int)$e->getCode()], 503);
     }
 }
 

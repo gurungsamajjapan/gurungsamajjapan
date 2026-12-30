@@ -89,3 +89,24 @@ function start_session(): void {
     session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'secure' => true, 'httponly' => true, 'samesite' => 'Strict']);
     session_start();
 }
+
+function require_admin(PDO $pdo): void {
+    start_session();
+    if (empty($_SESSION['uid'])) json_out(['error' => 'not_logged_in'], 401);
+
+    $st = $pdo->prepare(
+        'SELECT u.status, r.name AS role
+         FROM users u JOIN roles r ON r.id = u.role_id
+         WHERE u.id = ? LIMIT 1'
+    );
+    $st->execute([(int)$_SESSION['uid']]);
+    $user = $st->fetch(PDO::FETCH_ASSOC);
+    if (!$user || $user['status'] !== 'active') {
+        $_SESSION = [];
+        session_destroy();
+        json_out(['error' => 'not_logged_in'], 401);
+    }
+    if (!in_array($user['role'], ['admin', 'super_admin'], true)) {
+        json_out(['error' => 'forbidden'], 403);
+    }
+}

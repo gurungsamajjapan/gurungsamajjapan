@@ -92,6 +92,9 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--gold);border-col
 .member-table th{background:#edf4fc;color:var(--primary-d);font-size:.9rem;white-space:nowrap}
 .member-table tbody tr:last-child td{border-bottom:0}
 .member-table .empty-row{text-align:center;color:var(--muted);padding:1.5rem}
+.receipt-thumbnail{display:block;width:96px;height:72px;object-fit:contain;background:#fff;border:1px solid var(--line);
+  border-radius:8px;cursor:zoom-in}
+.receipt-thumbnail:hover{border-color:var(--primary)}
 @media (max-width:600px){
   .management-heading{align-items:stretch;flex-direction:column}
   .management-heading .btn{text-align:center}

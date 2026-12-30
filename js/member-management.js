@@ -30,9 +30,13 @@
 
     tbody.replaceChildren(...rows.map(item => {
       const row = document.createElement("tr");
-      for (const [key, format] of columns) {
+      for (const [key, format, render] of columns) {
         const cell = document.createElement("td");
-        cell.textContent = format ? format(item[key]) : displayValue(item[key]);
+        if (render) {
+          render(cell, item);
+        } else {
+          cell.textContent = format ? format(item[key]) : displayValue(item[key]);
+        }
         row.append(cell);
       }
       return row;
@@ -59,7 +63,24 @@
       ["name"],
       ["email"],
       ["plan"],
-      ["created_at"]
+      ["created_at"],
+      ["application_id", null, (cell, item) => {
+        const link = document.createElement("a");
+        link.href = `/api/admin/receipt.php?id=${encodeURIComponent(item.application_id)}`;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.setAttribute("aria-label", t("भुक्तानी रसिद हेर्नुहोस्"));
+        const image = document.createElement("img");
+        image.className = "receipt-thumbnail";
+        image.src = link.href;
+        image.alt = t("भुक्तानी रसिद");
+        image.loading = "lazy";
+        image.addEventListener("error", () => {
+          cell.textContent = t("रसिद उपलब्ध छैन");
+        }, { once: true });
+        link.append(image);
+        cell.append(link);
+      }]
     ], "स्वीकृतिका लागि आवेदन छैनन्।");
   }
 

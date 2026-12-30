@@ -3,6 +3,7 @@
   const cfg = window.GS_CONFIG;
   const links = [["about","हाम्रो बारेमा"],["programs","कार्यक्रम"],["events","कार्यक्रमहरू"],["team","समिति"],["gallery","तस्बिर"],["contact","सम्पर्क"]];
   const nav = links.map(([id, l]) => `<li><a href="index.html#${id}">${l}</a></li>`).join("");
+  const convention = '<li class="nav-convention"><button type="button" disabled>अधिवेशन</button></li>';
   const icons = {
     facebook: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg>',
     instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="url(#igGrad)" stroke-width="2.2"/><circle cx="12" cy="12" r="4" fill="none" stroke="url(#igGrad)" stroke-width="2.2"/><circle cx="17.2" cy="6.8" r="1.3" fill="#d62976"/></svg>',
@@ -36,7 +37,7 @@
       ${musicControl}
     <div class="bar-actions"><div class="language-picker"><button class="language-trigger" id="language-trigger" type="button" aria-label="Language" aria-haspopup="menu" aria-expanded="false" aria-controls="language-menu">${selectedLanguage === "ne" ? "नेपाली" : "English"}</button><div class="language-menu" id="language-menu" role="menu" aria-label="Language options" hidden><button type="button" role="menuitemradio" aria-checked="${selectedLanguage === "ne"}" data-language="ne">नेपाली</button><button type="button" role="menuitemradio" aria-checked="${selectedLanguage === "en"}" data-language="en">English</button></div></div><a class="btn btn-small join" href="index.html#membership">सदस्यता</a><button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="मेनु"><span class="burger-line"></span><span class="burger-line"></span></button></div>
       <nav id="nav" aria-label="मुख्य">
-        <ul>${nav}${login}</ul>
+        <ul>${nav}${convention}${login}</ul>
         <div class="nav-foot"><a href="mailto:${cfg.email}">${cfg.email}</a></div>
       </nav>
     </div>`;

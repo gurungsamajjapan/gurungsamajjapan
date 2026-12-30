@@ -69,8 +69,7 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
   });
   receiptImage.addEventListener("load", () => {
     submitButton.disabled = false;
-    receiptStatus.classList.add("success");
-    receiptStatus.textContent = "Receipt uploaded successfully.";
+    receiptStatus.textContent = "";
   });
   receiptImage.addEventListener("error", () => {
     clearReceiptPreview();

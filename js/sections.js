@@ -33,7 +33,34 @@
   if (track) try {
     const g = await GS_API.getGallery();
     track.innerHTML = g.map(i => `<img src="${esc(i.src)}" alt="${esc(i.alt)}" loading="lazy" onerror="this.classList.add('missing')">`).join("");
-    document.querySelectorAll("[data-scroll]").forEach(b => b.addEventListener("click", () =>
-      track.scrollBy({ left: Number(b.dataset.scroll) * track.clientWidth * .8, behavior: "smooth" })));
+    const pagination = document.getElementById("gallery-pagination");
+    const images = [...track.querySelectorAll("img")];
+    if (pagination) {
+      const dotCount = Math.min(images.length, 10);
+      const maxScroll = () => Math.max(0, track.scrollWidth - track.clientWidth);
+      const scrollPositionForDot = i => dotCount <= 1 ? 0 : maxScroll() * i / (dotCount - 1);
+      pagination.innerHTML = Array.from({ length: dotCount }, (_, i) =>
+        `<button type="button" aria-label="ग्यालरी स्थिति ${i + 1}"${i === 0 ? ' aria-current="true"' : ""}></button>`
+      ).join("");
+      const dots = [...pagination.querySelectorAll("button")];
+      const setActiveDot = () => {
+        const activeDot = maxScroll() === 0 ? 0 : Math.round(track.scrollLeft / maxScroll() * (dots.length - 1));
+        dots.forEach((dot, i) => {
+          if (i === activeDot) dot.setAttribute("aria-current", "true");
+          else dot.removeAttribute("aria-current");
+        });
+      };
+      let scrollFrame = 0;
+      track.addEventListener("scroll", () => {
+        if (!scrollFrame) scrollFrame = requestAnimationFrame(() => {
+          setActiveDot();
+          scrollFrame = 0;
+        });
+      }, { passive: true });
+      window.addEventListener("resize", setActiveDot);
+      dots.forEach((dot, i) => dot.addEventListener("click", () =>
+        track.scrollTo({ left: scrollPositionForDot(i), behavior: "smooth" })));
+      setActiveDot();
+    }
   } catch { track.textContent = "तस्बिरहरू लोड हुन सकेनन्।"; }
 })();

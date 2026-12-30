@@ -1,9 +1,11 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap");
+
 :root{
   --primary:#2b3a8f; --primary-d:#1a2563; --gold:#f2b84b; --cream:#f2f7fd;
   --ink:#14213a; --muted:#52627f; --line:#d6e2f3; --white:#fff;
   --radius:14px; --max:1100px;
-  --font:system-ui,"Noto Sans Devanagari","Kohinoor Devanagari","Mangal",-apple-system,"Segoe UI",Roboto,sans-serif;
-  --serif:Georgia,"Noto Serif Devanagari","Kohinoor Devanagari","Times New Roman",serif;
+  --font:"Inter","Noto Sans Devanagari","Kohinoor Devanagari","Mangal",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --serif:"Inter","Noto Sans Devanagari","Kohinoor Devanagari","Mangal",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 *{box-sizing:border-box}
 body{margin:0;font:1rem/1.65 var(--font);color:var(--ink);background:var(--cream)}
@@ -75,6 +77,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--gold);border-col
 .hp{position:absolute;left:-999px}
 .status{min-height:1.5em;color:var(--primary);font-weight:600}
 .status.error{color:#b42318}
+.payment-notice{margin:0;color:#b42318;font-weight:600}
 #receipt-preview-image{width:min(100%,360px);max-height:360px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#fff}
 .member-management-card{max-width:none;margin-inline:auto}
 .management-heading{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.25rem}
@@ -164,8 +167,11 @@ h3.sub{margin:2rem 0 1rem;color:var(--primary)}
 #gallery-track{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.5rem}
 #gallery-track img{flex:none;width:min(80%,420px);aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius);scroll-snap-align:start;background:linear-gradient(135deg,var(--primary),#3a86d1)}
 #gallery-track img.missing{opacity:.25}
-.car-btns{display:flex;gap:.5rem;margin-top:.8rem}
-.car-btns button{width:44px;height:44px;border-radius:50%;border:2px solid var(--primary);background:#fff;color:var(--primary);font-size:1.2rem;cursor:pointer}
+.gallery-dots{display:flex;justify-content:center;flex-wrap:wrap;margin:.6rem auto 0}
+.gallery-dots button{display:grid;place-items:center;width:20px;height:20px;padding:0;border:0;background:transparent;cursor:pointer}
+.gallery-dots button::before{content:"";width:7px;height:7px;border-radius:50%;background:#aab5c5;transition:width .2s,background-color .2s}
+.gallery-dots button[aria-current="true"]::before{width:9px;height:9px;background:var(--primary)}
+.gallery-dots button:focus-visible{outline:2px solid var(--primary);outline-offset:-2px;border-radius:50%}
 
 .contact-list{list-style:none;padding:0;margin:0 0 1rem;display:grid;gap:.6rem}
 .legal-page h2{margin-top:1.6rem;font-size:1.3rem}
@@ -263,7 +269,6 @@ a{color:var(--primary-d)}
 .eyebrow,h3.sub,.featured .role,.status,.choice b,.stepper li.on{color:var(--primary-d)}
 .stepper li.on{border-color:var(--primary)}
 .btn-ghost{border-color:var(--primary-d);color:var(--primary-d)!important}
-.car-btns button{border-color:var(--primary-d);color:var(--primary-d)}
 .hero{background:linear-gradient(to top,rgba(10,50,105,.85) 0%,rgba(10,50,105,.4) 38%,rgba(10,50,105,0) 70%),url(../assets/hero.jpg) center bottom/cover no-repeat,var(--primary-d)}
 .page-head{background:var(--primary)}
 .page-head p{color:#e6f1fd}
@@ -380,8 +385,6 @@ nav a:hover,nav a[aria-current]{background:var(--primary-d)}
 @keyframes lbfade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.lb{animation:none}}
 
-.car-btns{justify-content:center}
-
 /* ===== Social icons ===== */
 .socials{display:flex;gap:.7rem;margin-top:.6rem}
 .social{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);color:#fff;transition:background .2s,color .2s,transform .2s}
@@ -472,8 +475,6 @@ html.modal-open{overflow:hidden}
 
 #about h2.about-h,#about h3.about-h{font-size:1.9rem;line-height:1.3;font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px;text-decoration-color:var(--primary)}
 
-#receipt-status.success{color:#15803d}
-#receipt-status.success::before{content:"\2713\00a0"}
 #member-status.success strong{letter-spacing:.08em}
 #receipt-preview img{max-height:180px;width:auto;max-width:100%;object-fit:contain}
 /* Keep drawer links centered after shared navigation overrides. */

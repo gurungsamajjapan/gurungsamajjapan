@@ -550,6 +550,13 @@ body.auth-page{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 .auth-page main>.block{padding:1rem 0}
 .auth-page .auth-card .status{min-height:1.3em;margin:0}
 .auth-page .auth-card form,.auth-page form.auth-card{display:flex;flex-direction:column;gap:.35rem}
+.auth-page .auth-card[hidden],.auth-page form.auth-card[hidden]{display:none}
+.auth-row{display:flex;justify-content:flex-end;margin:-.3rem 0 .25rem}
+.auth-back{margin:.5rem 0 0;text-align:center}
+.auth-hint{margin:0 0 .8rem;font-size:.92rem;color:var(--muted);text-align:center;line-height:1.5}
+.auth-link{border:0;background:none;padding:0;color:var(--primary-d);font:600 .9rem/1.3 var(--font);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.auth-link:hover,.auth-link:focus-visible{color:var(--primary)}
+.auth-page .auth-card .status.success{color:#15803d;background:#ecfdf3;border:1px solid #86d9a6;border-radius:10px;padding:.65rem .85rem;font-weight:600}
 
 /* login/account: same header as the landing page (no title band); title sits in the card */
 .auth-page .auth-title{margin:0 0 .8rem;font-size:1.7rem;text-align:center;color:var(--primary-d)}

@@ -218,17 +218,15 @@ function send_via_smtp(array $cfg, string $from, string $fromName, string $to, s
     }
 }
 
-function send_membership_accepted_email(array $cfg, array $member): bool {
-    $to = mail_clean_header((string)($member['email'] ?? ''));
+function send_site_email(array $cfg, string $to, string $subject, string $text, string $html): bool {
+    $to = mail_clean_header($to);
     if ($to === '' || !filter_var($to, FILTER_VALIDATE_EMAIL)) {
-        error_log('membership email skipped: invalid recipient');
+        error_log('site email skipped: invalid recipient');
         return false;
     }
 
     $from = mail_clean_header((string)($cfg['mail_from'] ?? 'noreply@gurungsamajjapan.com'));
     $fromName = (string)($cfg['mail_from_name'] ?? 'Gurung Samaj Japan');
-    $siteUrl = (string)($cfg['site_url'] ?? 'https://gurungsamajjapan.com');
-    $msg = build_membership_accepted_email($member, $siteUrl);
 
     $boundary = 'gsj_' . bin2hex(random_bytes(12));
     $domain = substr(strrchr($from, '@') ?: '@gurungsamajjapan.com', 1);
@@ -247,17 +245,17 @@ function send_membership_accepted_email(array $cfg, array $member): bool {
         'Content-Type: text/plain; charset=UTF-8',
         'Content-Transfer-Encoding: base64',
         '',
-        chunk_split(base64_encode($msg['text']), 76, "\r\n"),
+        chunk_split(base64_encode($text), 76, "\r\n"),
         "--{$boundary}",
         'Content-Type: text/html; charset=UTF-8',
         'Content-Transfer-Encoding: base64',
         '',
-        chunk_split(base64_encode($msg['html']), 76, "\r\n"),
+        chunk_split(base64_encode($html), 76, "\r\n"),
         "--{$boundary}--",
     ]);
 
     if (!empty($cfg['smtp_pass'])) {
-        return send_via_smtp($cfg, $from, $fromName, $to, $msg['subject'], implode("\r\n", $headerLines), $body);
+        return send_via_smtp($cfg, $from, $fromName, $to, $subject, implode("\r\n", $headerLines), $body);
     }
 
     // Fallback when SMTP password isn't configured yet in membership-config.php.
@@ -265,9 +263,68 @@ function send_membership_accepted_email(array $cfg, array $member): bool {
         ['From: ' . mail_encode_header($fromName) . " <{$from}>"],
         $headerLines
     );
-    $sent = @mail($to, mail_encode_header($msg['subject']), $body, implode("\r\n", $mailHeaders));
+    $sent = @mail($to, mail_encode_header($subject), $body, implode("\r\n", $mailHeaders), "-f{$from}");
     if (!$sent) {
-        error_log('membership email php mail() fallback failed for ' . $to);
+        error_log('site email php mail() fallback failed for ' . $to);
     }
     return $sent;
+}
+
+function send_membership_accepted_email(array $cfg, array $member): bool {
+    $siteUrl = (string)($cfg['site_url'] ?? 'https://gurungsamajjapan.com');
+    $msg = build_membership_accepted_email($member, $siteUrl);
+    return send_site_email($cfg, (string)($member['email'] ?? ''), $msg['subject'], $msg['text'], $msg['html']);
+}
+
+function send_password_reset_email(array $cfg, string $to, string $resetUrl): bool {
+    $subject = 'Gurung Samaj Japan - Password Reset Request';
+    $text = implode("\n", [
+        "Hello,",
+        "",
+        "We received a request to reset your password for Gurung Samaj Japan.",
+        "तपाईंको गुरुङ समाज जापान खाताको पासवर्ड रिसेट गर्न अनुरोध प्राप्त भयो।",
+        "",
+        "Reset your password using the link below (valid for 30 minutes):",
+        $resetUrl,
+        "",
+        "If you did not request a password reset, you can safely ignore this email.",
+        "This is an automated message. Please do not reply directly to this email.",
+    ]);
+
+    $eUrl = htmlspecialchars($resetUrl, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    $html = <<<HTML
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:24px 12px;background:#f1f7fe;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#14213a;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #d3e3f6;border-radius:14px;overflow:hidden;">
+    <tr>
+      <td style="background:#2f80d4;padding:20px 24px;color:#ffffff;">
+        <div style="font-size:13px;opacity:.9;">Gurung Samaj Japan · गुरुङ समाज जापान</div>
+        <h1 style="margin:6px 0 0;font-size:21px;line-height:1.3;">Password Reset Request</h1>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:24px;">
+        <p style="margin:0 0 8px;font-size:15px;line-height:1.6;">We received a request to reset the password for your Gurung Samaj Japan account.</p>
+        <p style="margin:0 0 20px;font-size:14px;line-height:1.6;color:#52627f;">तपाईंको गुरुङ समाज जापान खाताको पासवर्ड रिसेट गर्न अनुरोध प्राप्त भयो।</p>
+        <p style="margin:0 0 18px;">
+          <a href="{$eUrl}" style="display:inline-block;background:#f2b84b;color:#1b5ea6;text-decoration:none;font-weight:700;font-size:15px;padding:12px 24px;border-radius:999px;">Reset Password</a>
+        </p>
+        <p style="margin:0 0 10px;font-size:13px;line-height:1.5;color:#52627f;">This link expires in <strong>30 minutes</strong> and can only be used once.</p>
+        <p style="margin:0;font-size:12px;line-height:1.5;color:#52627f;word-break:break-all;">Or copy this link into your browser:<br><a href="{$eUrl}" style="color:#1b5ea6;">{$eUrl}</a></p>
+      </td>
+    </tr>
+    <tr>
+      <td style="background:#f8fbff;border-top:1px solid #d3e3f6;padding:14px 24px;font-size:12px;color:#52627f;line-height:1.5;">
+        If you did not request a password reset, you can safely ignore this email.<br>
+        This is an automated email — please do not reply directly to this address.
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+HTML;
+
+    return send_site_email($cfg, $to, $subject, $text, $html);
 }

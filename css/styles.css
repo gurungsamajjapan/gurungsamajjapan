@@ -93,6 +93,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--gold);border-col
 .receipt-remove-btn:disabled{opacity:.45;cursor:not-allowed;background:#fff;color:#b42318}
 .member-management-card{max-width:none;margin-inline:auto}
 .management-heading{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.25rem}
+.management-actions{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
 .management-tabs{display:flex;gap:.35rem;border-bottom:1px solid var(--line);margin-bottom:1.25rem}
 .management-tab{display:flex;align-items:center;gap:.55rem;padding:.7rem 1rem;border:0;border-bottom:3px solid transparent;
   background:transparent;color:var(--muted);font:600 1rem var(--font);cursor:pointer}
@@ -118,6 +119,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--gold);border-col
 .application-actions button:hover{filter:brightness(1.08)}
 @media (max-width:600px){
   .management-heading{align-items:stretch;flex-direction:column}
+  .management-actions{flex-direction:column;align-items:stretch}
   .management-heading .btn{text-align:center}
   .management-tabs{gap:0}
   .management-tab{flex:1;justify-content:center;padding:.65rem .4rem;font-size:.9rem}

@@ -19,11 +19,11 @@ try {
                 ) AS name
          FROM members m
          WHERE m.status = 'active'
-           AND EXISTS (
+           AND NOT EXISTS (
              SELECT 1
              FROM users u JOIN roles r ON r.id = u.role_id
              WHERE u.membership_number = m.membership_number
-               AND u.status = 'active' AND r.name = 'member'
+               AND r.name = 'super_admin'
            )
          ORDER BY m.membership_number ASC"
     )->fetchAll(PDO::FETCH_ASSOC);
@@ -33,11 +33,11 @@ try {
          FROM applications a
          JOIN members m ON m.membership_number = a.membership_number
         WHERE a.review_status = 'pending'
-          AND EXISTS (
+          AND NOT EXISTS (
             SELECT 1
             FROM users u JOIN roles r ON r.id = u.role_id
             WHERE u.membership_number = m.membership_number
-              AND r.name = 'member'
+              AND r.name = 'super_admin'
           )
           AND (
              (a.mode = 'new' AND m.status = 'pending')

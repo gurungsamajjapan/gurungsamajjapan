@@ -154,6 +154,9 @@ html{scroll-behavior:smooth;scroll-padding-top:70px}
 .choice{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));max-width:640px}
 .choice button{text-align:left;font:inherit;cursor:pointer;background:#fff;border:2px solid var(--line);border-radius:var(--radius);padding:1.2rem}
 .choice button:hover,.choice button:focus-visible{border-color:var(--primary)}
+.choice button:disabled{opacity:.5;cursor:not-allowed;background:#f4f7fb;border-color:var(--line)}
+.choice button:disabled:hover,.choice button:disabled:focus-visible{border-color:var(--line)}
+.choice button:disabled b{color:var(--muted)}
 .choice b{display:block;font:700 1.1rem var(--serif);color:var(--primary)}
 .stepper{display:flex;gap:.5rem;list-style:none;padding:0;margin:0 0 1.2rem;max-width:560px;counter-reset:s}
 .stepper li{flex:1;text-align:center;font-size:.85rem;padding:.5rem;border-bottom:4px solid var(--line);color:var(--muted)}

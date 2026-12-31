@@ -46,7 +46,13 @@
     fetch("/api/auth/me", { credentials: "same-origin", cache: "no-store", headers: { Accept: "application/json" } })
       .then(r => r.ok ? r.json() : null)
       .then(u => {
-        const li = u && document.querySelector("#nav .nav-login");
+        if (!u) return;
+        const newMemberBtn = document.querySelector('#member-choice button[data-mode="new"]');
+        if (newMemberBtn) {
+          newMemberBtn.disabled = true;
+          newMemberBtn.setAttribute("aria-disabled", "true");
+        }
+        const li = document.querySelector("#nav .nav-login");
         if (!li) return;
         if (u.role === "admin" || u.role === "super_admin") {
           document.querySelector('#nav a[href="index.html#contact"]')?.closest("li")?.remove();

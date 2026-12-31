@@ -175,6 +175,7 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
   renewalForm.addEventListener("input", () => { if (renewalStatus.classList.contains("error")) setRenewalStatus(""); });
 
   document.querySelectorAll("[data-mode]").forEach(button => button.addEventListener("click", () => {
+    if (button.disabled) return;
     mode = button.dataset.mode;
     form.hidden = true;
     if (!dialog.open) { dialog.showModal(); document.documentElement.classList.add("modal-open"); }

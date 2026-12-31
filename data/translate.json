@@ -1235,6 +1235,18 @@
     "यो इमेलमा पहिल्यै खाता छ। कृपया लगइन गर्नुहोस्।": {
       "ne": "यो इमेलमा पहिल्यै खाता छ। कृपया लगइन गर्नुहोस्।",
       "en": "An account already exists for this email. Please log in."
+    },
+    "रसिद हटाउनुहोस्": {
+      "ne": "रसिद हटाउनुहोस्",
+      "en": "Remove receipt"
+    },
+    "आवेदन स्वीकृत भयो र इमेल पठाइयो।": {
+      "ne": "आवेदन स्वीकृत भयो र इमेल पठाइयो।",
+      "en": "Application accepted and confirmation email sent."
+    },
+    "आवेदन स्वीकृत भयो, तर पुष्टि इमेल पठाउन सकिएन।": {
+      "ne": "आवेदन स्वीकृत भयो, तर पुष्टि इमेल पठाउन सकिएन।",
+      "en": "Application accepted, but the confirmation email could not be sent."
     }
   }
 }

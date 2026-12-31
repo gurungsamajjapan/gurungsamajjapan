@@ -7,7 +7,7 @@
 <link rel="canonical" href="https://gurungsamajjapan.com/">
 <meta name="description" content="Gurung Samaj Japan – गुरुङ समाज जापान: गुरुङ (तमु) संस्कृतिको संरक्षण गर्ने र जापानमा बस्ने गुरुङ परिवारहरूलाई सहयोग गर्ने सामुदायिक संस्था।">
 <link rel="icon" href="assets/favicon.png" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><meta property="og:image" content="https://gurungsamajjapan.com/assets/logo.jpg"><meta property="og:title" content="Gurung Samaj Japan – गुरुङ समाज जापान"><meta property="og:url" content="https://gurungsamajjapan.com/">
-<link rel="stylesheet" href="css/styles.css?v=20261230v">
+<link rel="stylesheet" href="css/styles.css?v=20261231f">
 </head>
 <body>
 <header id="site-header"></header>
@@ -77,12 +77,19 @@
     </fieldset>
     <fieldset class="step" hidden>
       <p><strong>छानिएको योजना:</strong> <span id="summary"></span></p>
+      <details class="payment-details" id="payment-details">
+        <summary>Payment Detail</summary>
+        <div class="payment-details-panel">
+          <img src="assets/bank-details.jpg" alt="SMBC (三井住友銀行) Bank Account Details — Branch: 千住支店, Branch Code: 0009, Account Number: 248 7700298" width="834" height="661" loading="lazy">
+        </div>
+      </details>
       <p class="payment-notice" role="note">आवेदन बुझाउनुअघि कृपया सदस्यता शुल्क भुक्तानी गरी भुक्तानी रसिद अपलोड गर्नुहोस्।</p>
       <button class="btn btn-ghost" id="receipt-select" type="button" aria-controls="receipt-image">रसिदको फोटो छान्नुहोस्</button>
       <input id="receipt-image" type="file" accept="image/*" hidden aria-describedby="receipt-status">
       <div id="receipt-preview" hidden>
         <img id="receipt-preview-image" alt="रसिदको फोटो पूर्वावलोकन">
         <p><strong>छानिएको फाइल:</strong> <span id="receipt-file-name"></span></p>
+        <button class="receipt-remove-btn" id="receipt-remove" type="button">रसिद हटाउनुहोस्</button>
       </div>
       <p id="receipt-status" class="status" role="status" aria-live="polite"></p>
       <label class="hp">वेबसाइट<input name="website" tabindex="-1" autocomplete="off"></label>
@@ -139,8 +146,8 @@
 <script src="js/i18n.js?v=20261230i"></script>
 <script src="js/components.js?v=20261230l"></script>
 <script src="js/events.js?v=20261230i"></script>
-<script src="js/sections.js?v=20261230m"></script>
-<script src="js/forms.js?v=20261230n"></script>
+<script src="js/sections.js?v=20261231b"></script>
+<script src="js/forms.js?v=20261231f"></script>
 <script src="js/lightbox.js?v=20261230i"></script>
 </body>
 </html>

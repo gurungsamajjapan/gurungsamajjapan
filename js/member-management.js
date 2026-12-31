@@ -81,7 +81,17 @@
       if (await loadLists()) {
         status.classList.remove("error");
         status.hidden = false;
-        status.textContent = t(decision === "accept" ? "आवेदन स्वीकृत भयो।" : "आवेदन अस्वीकृत भयो।");
+        if (decision === "accept") {
+          status.textContent = t(
+            result.emailSent === true
+              ? "आवेदन स्वीकृत भयो र इमेल पठाइयो।"
+              : result.emailSent === false
+                ? "आवेदन स्वीकृत भयो, तर पुष्टि इमेल पठाउन सकिएन।"
+                : "आवेदन स्वीकृत भयो।"
+          );
+        } else {
+          status.textContent = t("आवेदन अस्वीकृत भयो।");
+        }
       }
     } catch (error) {
       console.error("Could not review membership application.", error);

@@ -26,18 +26,69 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
   const detailFields = [...steps[0].querySelectorAll("input,select")];
   const planSel = form.plan, status = document.getElementById("member-status");
   const receiptButton = document.getElementById("receipt-select");
+  const receiptRemoveButton = document.getElementById("receipt-remove");
   const receiptInput = document.getElementById("receipt-image");
   const submitButton = form.querySelector('button[type="submit"]');
   const receiptPreview = document.getElementById("receipt-preview");
   const receiptImage = document.getElementById("receipt-preview-image");
   const receiptFileName = document.getElementById("receipt-file-name");
   const receiptStatus = document.getElementById("receipt-status");
+  const paymentNotice = form.querySelector(".payment-notice");
   const dialog = document.getElementById("member-dialog");
+  const paymentDetails = document.getElementById("payment-details");
   let i = 0, plans = [], mode = "new";
   let receiptUrl = "";
+  let paymentAnim = null;
+
+  if (paymentDetails) {
+    const summary = paymentDetails.querySelector("summary");
+    const panel = paymentDetails.querySelector(".payment-details-panel");
+    const reduced = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const clearPaymentAnim = () => {
+      if (paymentAnim) { paymentAnim.cancel(); paymentAnim = null; }
+      panel.style.height = "";
+      panel.style.opacity = "";
+      panel.style.overflow = "";
+    };
+    let closing = false;
+    summary.addEventListener("click", ev => {
+      if (reduced()) return;
+      ev.preventDefault();
+      const willClose = paymentDetails.open && !closing;
+      const startHeight = paymentDetails.open ? panel.getBoundingClientRect().height : 0;
+      clearPaymentAnim();
+      if (willClose) {
+        closing = true;
+        paymentDetails.classList.add("is-closing");
+        panel.style.overflow = "hidden";
+        paymentAnim = panel.animate(
+          [{ height: `${startHeight}px`, opacity: 1 }, { height: "0px", opacity: 0 }],
+          { duration: 240, easing: "cubic-bezier(0.4, 0, 0.2, 1)" }
+        );
+        paymentAnim.onfinish = () => {
+          paymentDetails.open = false;
+          paymentDetails.classList.remove("is-closing");
+          closing = false;
+          clearPaymentAnim();
+        };
+      } else {
+        closing = false;
+        paymentDetails.open = true;
+        paymentDetails.classList.remove("is-closing");
+        const endHeight = panel.scrollHeight;
+        panel.style.overflow = "hidden";
+        paymentAnim = panel.animate(
+          [{ height: `${startHeight}px`, opacity: startHeight > 0 ? 1 : 0 }, { height: `${endHeight}px`, opacity: 1 }],
+          { duration: 340, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+        );
+        paymentAnim.onfinish = clearPaymentAnim;
+      }
+    });
+  }
 
   const clearReceiptPreview = () => {
     submitButton.disabled = true;
+    if (paymentNotice) paymentNotice.hidden = false;
     receiptStatus.classList.remove("success");
     receiptPreview.hidden = true;
     receiptImage.removeAttribute("src");
@@ -47,6 +98,14 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
   };
 
   receiptButton.addEventListener("click", () => receiptInput.click());
+  if (receiptRemoveButton) {
+    receiptRemoveButton.addEventListener("click", () => {
+      receiptInput.value = "";
+      clearReceiptPreview();
+      receiptStatus.textContent = "";
+      receiptButton.focus();
+    });
+  }
   receiptInput.addEventListener("change", () => {
     const file = receiptInput.files[0];
     if (!file) return;
@@ -69,6 +128,7 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
   });
   receiptImage.addEventListener("load", () => {
     submitButton.disabled = false;
+    if (paymentNotice) paymentNotice.hidden = true;
     receiptStatus.textContent = "";
   });
   receiptImage.addEventListener("error", () => {
@@ -190,7 +250,13 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
     document.documentElement.classList.remove("modal-open");
     form.reset(); renewalForm.reset(); resetRenewal(); setRenewalStatus("");
     form.querySelectorAll('[data-nav="back"]').forEach(b => { b.disabled = false; });
+    if (receiptRemoveButton) receiptRemoveButton.disabled = false;
     clearReceiptPreview(); receiptStatus.textContent = ""; status.textContent = ""; status.classList.remove("success", "error");
+    if (paymentDetails) {
+      if (paymentAnim) { paymentAnim.cancel(); paymentAnim = null; }
+      paymentDetails.open = false;
+      paymentDetails.classList.remove("is-closing");
+    }
     form.hidden = true; renewalForm.hidden = true; memberChoice.hidden = false;
   };
   const closeDialog = () => { dialog.close(); cleanup(); };
@@ -243,6 +309,7 @@ document.querySelectorAll("form[data-kind='contact']").forEach(form => {
         await GS_API.submitForm("membership", data);
       }
       steps[steps.length - 1].querySelectorAll('[data-nav="back"]').forEach(b => { b.disabled = true; });
+      if (receiptRemoveButton) receiptRemoveButton.disabled = true;
       status.classList.add("success");
       status.textContent = "Application Submitted Successfully..!! " +
         (issuedNumber ? `Your Membership Number: ${issuedNumber}. ` : "") +

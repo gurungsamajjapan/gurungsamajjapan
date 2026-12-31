@@ -12,7 +12,17 @@
          'user' => '<database user from hPanel -> Databases>',
          'pass' => '<database password>',
          'rate_secret' => '<any long random string>',
+
+         // Confirmation emails sent when an admin accepts an application (optional SMTP recommended)
+         'site_url' => 'https://gurungsamajjapan.com',
+         'mail_from' => 'noreply@gurungsamajjapan.com',
+         'mail_from_name' => 'Gurung Samaj Japan',
+         'smtp_host' => 'smtp.hostinger.com',
+         'smtp_port' => 465,
+         'smtp_user' => 'noreply@gurungsamajjapan.com',
+         'smtp_pass' => '<mailbox password from hPanel -> Emails>',
        ];
 
-   This file holds the password. It lives outside the web folder and is never committed to git.
+   This file holds the database and email passwords. It lives outside the web folder and is never committed to git.
+   If `smtp_pass` is omitted, the API falls back to PHP `mail()` using `mail_from` (less reliable than Hostinger SMTP).
 3. Keep the database password only in `membership-config.php`; never commit it.

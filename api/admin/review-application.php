@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require __DIR__ . '/../_lib/bootstrap.php';
+require __DIR__ . '/../_lib/mail.php';
 
 $payload = guard_request();
 $applicationId = filter_var($payload['applicationId'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
@@ -15,7 +16,7 @@ try {
     $pdo->beginTransaction();
 
     $st = $pdo->prepare(
-        'SELECT a.id, a.membership_number, a.mode, a.plan, a.review_status, m.status AS member_status
+        'SELECT a.id, a.membership_number, a.mode, a.name, a.email, a.plan, a.review_status, m.status AS member_status
          FROM applications a
          JOIN members m ON m.membership_number = a.membership_number
          WHERE a.id = ? LIMIT 1 FOR UPDATE'
@@ -31,6 +32,7 @@ try {
         json_out(['error' => 'application_already_reviewed'], 409);
     }
 
+    $expiryAt = null;
     if ($decision === 'accept') {
         if (!in_array($application['plan'], ['general-3', 'general-6', 'life'], true)) {
             $pdo->rollBack();
@@ -74,6 +76,11 @@ try {
              SET u.status = 'active'
              WHERE u.membership_number = ? AND r.name = 'member'"
         )->execute([$application['membership_number']]);
+
+        $expirySt = $pdo->prepare('SELECT expiry_at FROM members WHERE membership_number = ? LIMIT 1');
+        $expirySt->execute([$application['membership_number']]);
+        $fetchedExpiry = $expirySt->fetchColumn();
+        $expiryAt = is_string($fetchedExpiry) ? $fetchedExpiry : null;
     }
 
     $reviewStatus = $decision === 'accept' ? 'accepted' : 'declined';
@@ -89,7 +96,26 @@ try {
     }
 
     $pdo->commit();
-    json_out(['ok' => true, 'reviewStatus' => $reviewStatus]);
+
+    // Send confirmation email AFTER commit so a mail error never rolls back approval.
+    $emailSent = null;
+    if ($decision === 'accept') {
+        $emailSent = false;
+        try {
+            $emailSent = send_membership_accepted_email($cfg, [
+                'email' => $application['email'],
+                'name' => $application['name'],
+                'mode' => $application['mode'],
+                'membershipNumber' => $application['membership_number'],
+                'plan' => $application['plan'],
+                'expiryAt' => $expiryAt,
+            ]);
+        } catch (Throwable $mailErr) {
+            error_log('membership email exception: ' . $mailErr->getMessage());
+        }
+    }
+
+    json_out(['ok' => true, 'reviewStatus' => $reviewStatus, 'emailSent' => $emailSent]);
 } catch (Throwable $e) {
     if ($pdo->inTransaction()) $pdo->rollBack();
     error_log('admin application review failed: ' . $e->getMessage());
